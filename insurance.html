@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Made Simple — Meredith's Study Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Lexend', sans-serif; background: #1a1a2e; color: #e8e6e3; line-height: 1.8; font-size: 18px; }
+.container { max-width: 700px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 1.8rem; text-align: center; color: #f0c040; margin: 30px 0 5px; }
+h2 { font-size: 1.4rem; color: #f0c040; margin: 35px 0 15px; padding-bottom: 8px; border-bottom: 2px solid #2a2a45; }
+h3 { font-size: 1.1rem; color: #4ecdc4; margin: 25px 0 10px; }
+.subtitle { text-align: center; color: #9a9a9a; font-size: 0.95rem; margin-bottom: 30px; }
+
+/* Key term boxes */
+.term-box { background: #12121f; border: 1px solid #2a2a45; border-radius: 12px; padding: 20px; margin: 15px 0; border-left: 4px solid #f0c040; }
+.term-name { font-weight: 700; font-size: 1.2rem; color: #f0c040; margin-bottom: 8px; }
+.term-simple { font-size: 1.05rem; margin-bottom: 10px; }
+.term-example { background: #0d1b2a; padding: 12px 16px; border-radius: 8px; font-size: 0.95rem; margin-top: 10px; }
+.term-example strong { color: #4ecdc4; }
+.term-remember { color: #4ecdc4; font-style: italic; margin-top: 8px; font-size: 0.9rem; }
+
+/* Flow chart */
+.flow { margin: 20px 0; }
+.flow-step { padding: 16px 20px; background: #12121f; border-radius: 12px; margin: 8px 0; display: flex; align-items: center; gap: 12px; }
+.flow-num { background: #f0c040; color: #1a1a2e; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
+.flow-arrow { text-align: center; color: #f0c040; font-size: 1.5rem; margin: 2px 0; }
+.flow-highlight { border: 2px solid #f0c040; }
+.flow-green { border: 2px solid #4ecdc4; }
+
+/* Comparison table */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+.compare-box { background: #12121f; border-radius: 12px; padding: 18px; border-top: 3px solid #f0c040; }
+.compare-box h4 { color: #f0c040; margin-bottom: 10px; font-size: 1.1rem; }
+.compare-box.right { border-top-color: #4ecdc4; }
+.compare-box.right h4 { color: #4ecdc4; }
+
+/* Interactive scenario */
+.scenario { background: #0d1b2a; border-radius: 12px; padding: 25px; margin: 25px 0; border: 1px solid #2a2a45; }
+.scenario-title { font-weight: 700; font-size: 1.1rem; color: #f0c040; margin-bottom: 15px; }
+.scenario-step { padding: 12px 0; border-bottom: 1px solid #2a2a45; }
+.scenario-step:last-child { border-bottom: none; }
+.scenario-label { color: #9a9a9a; font-size: 0.85rem; }
+.scenario-amount { font-size: 1.3rem; font-weight: 700; margin: 4px 0; }
+.scenario-amount.you-pay { color: #ff6b6b; }
+.scenario-amount.ins-pays { color: #4ecdc4; }
+.scenario-amount.total { color: #f0c040; }
+.scenario-note { color: #9a9a9a; font-size: 0.85rem; }
+
+/* Quiz */
+.quiz-q { background: #12121f; border: 1px solid #2a2a45; border-radius: 12px; padding: 20px; margin: 15px 0; }
+.quiz-q p { font-weight: 500; margin-bottom: 12px; }
+.quiz-opt { display: block; padding: 12px 16px; margin: 6px 0; border-radius: 8px; border: 1px solid #2a2a45; background: #1a1a2e; cursor: pointer; transition: all 0.2s; font-family: 'Lexend', sans-serif; font-size: 1rem; color: #e8e6e3; width: 100%; text-align: left; }
+.quiz-opt:hover { border-color: #f0c040; }
+.quiz-opt.correct { background: #1a4a2e; border-color: #4ecdc4; color: #4ecdc4; }
+.quiz-opt.wrong { background: #4a1a1a; border-color: #ff4444; color: #ff6666; }
+.quiz-opt.reveal { background: #1a4a2e; border-color: #4ecdc4; }
+
+.score-bar { background: #12121f; border-radius: 12px; padding: 20px; margin: 20px 0; text-align: center; }
+.score-num { font-size: 2.5rem; font-weight: 700; color: #f0c040; }
+.score-label { color: #9a9a9a; font-size: 0.9rem; }
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 25px; position: sticky; top: 0; background: #1a1a2e; padding: 12px 0; z-index: 10; }
+.tab { padding: 10px 16px; border-radius: 8px; border: 1px solid #2a2a45; background: #12121f; color: #9a9a9a; cursor: pointer; font-family: 'Lexend', sans-serif; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; }
+.tab:hover, .tab.active { background: #f0c040; color: #1a1a2e; border-color: #f0c040; }
+
+.section { display: none; }
+.section.active { display: block; }
+
+/* Cheat sheet cards */
+.cheat { background: #12121f; border-radius: 12px; padding: 18px; margin: 10px 0; display: flex; align-items: center; gap: 15px; }
+.cheat-icon { font-size: 2rem; }
+.cheat-text { flex: 1; }
+.cheat-text strong { color: #f0c040; }
+
+/* Calculator */
+.calc { background: #0d1b2a; border-radius: 12px; padding: 25px; margin: 20px 0; }
+.calc-title { font-weight: 700; color: #f0c040; margin-bottom: 15px; }
+.calc-row { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+.calc-label { flex: 1; min-width: 150px; }
+.calc-input { padding: 10px; border-radius: 8px; border: 1px solid #2a2a45; background: #1a1a2e; color: #fff; font-family: 'Lexend', sans-serif; font-size: 1rem; width: 120px; }
+.calc-input:focus { outline: none; border-color: #f0c040; }
+.calc-btn { padding: 12px 25px; border-radius: 8px; border: none; background: #f0c040; color: #1a1a2e; font-weight: 700; cursor: pointer; font-family: 'Lexend', sans-serif; font-size: 1rem; margin-top: 15px; }
+.calc-result { margin-top: 15px; padding: 15px; background: #12121f; border-radius: 8px; display: none; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .compare { grid-template-columns: 1fr; }
+  .tabs { gap: 6px; }
+  .tab { padding: 8px 12px; font-size: 0.8rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🛡️ Insurance Made Simple</h1>
+<p class="subtitle">Focus: How health insurance money actually works<br>Built for Meredith</p>
+
+<div class="tabs">
+  <div class="tab active" onclick="showSection('learn')">📖 Learn It</div>
+  <div class="tab" onclick="showSection('see')">👀 See It</div>
+  <div class="tab" onclick="showSection('calc')">🧮 Calculate It</div>
+  <div class="tab" onclick="showSection('quiz')">📝 Test It</div>
+</div>
+
+<!-- LEARN IT -->
+<div class="section active" id="learn">
+
+<h2>The 5 Key Terms</h2>
+<p style="color:#9a9a9a; margin-bottom:15px;">These 5 terms are ALL about answering one question: <strong style="color:#f0c040;">Who pays what?</strong></p>
+
+<div class="term-box">
+  <div class="term-name">1. Premium</div>
+  <div class="term-simple">Your <strong>monthly bill</strong> to have insurance. You pay it whether you use insurance or not.</div>
+  <div class="term-remember">💡 Think: like a Netflix subscription. You pay every month just to have it.</div>
+  <div class="term-example"><strong>Example:</strong> You pay <strong>$200/month</strong> for health insurance. Even if you never see a doctor, you still pay $200/month. That's your premium.</div>
+</div>
+
+<div class="term-box">
+  <div class="term-name">2. Deductible</div>
+  <div class="term-simple">The amount <strong>YOU pay first</strong> before your insurance starts helping. Like a wall you have to climb over.</div>
+  <div class="term-remember">💡 Think: "I have to pay THIS MUCH out of my own pocket before insurance kicks in."</div>
+  <div class="term-example"><strong>Example:</strong> Your deductible is <strong>$1,000</strong>. You break your arm and the ER bill is $3,000. YOU pay the first $1,000. Then insurance starts helping with the remaining $2,000.</div>
+</div>
+
+<div class="term-box">
+  <div class="term-name">3. Copay (Copayment)</div>
+  <div class="term-simple">A <strong>flat fee</strong> you pay for a specific service. Same amount every time. Simple.</div>
+  <div class="term-remember">💡 Think: like a cover charge at a club. Fixed price. You know it in advance.</div>
+  <div class="term-example"><strong>Example:</strong> Your plan says "$25 copay for doctor visits." You see the doctor, you pay <strong>$25</strong>. The visit actually costs $200, but you just pay $25. Done.<br><br>Common copays:<br>• Doctor visit: $25-$50<br>• Specialist: $50-$75<br>• Urgent care: $50-$100<br>• Prescription: $10-$30</div>
+</div>
+
+<div class="term-box">
+  <div class="term-name">4. Coinsurance</div>
+  <div class="term-simple">After you've paid your deductible, you and insurance <strong>split the remaining costs by percentage</strong>.</div>
+  <div class="term-remember">💡 Think: "We're SHARING the bill now, but as a percentage."<br>🔑 KEY: Copay = flat dollar amount. Coinsurance = percentage split.</div>
+  <div class="term-example"><strong>Example:</strong> Your plan is <strong>80/20 coinsurance</strong>.<br>That means: Insurance pays <strong>80%</strong>, you pay <strong>20%</strong>.<br><br>After your deductible, you have a $2,000 surgery bill:<br>• Insurance pays: $2,000 × 80% = <strong>$1,600</strong><br>• You pay: $2,000 × 20% = <strong>$400</strong></div>
+</div>
+
+<div class="term-box">
+  <div class="term-name">5. Out-of-Pocket Maximum</div>
+  <div class="term-simple">The <strong>absolute MOST</strong> you will ever pay in one year. After you hit this number, insurance pays <strong>100% of everything</strong>.</div>
+  <div class="term-remember">💡 Think: "The ceiling. The safety net. Once I reach this number, I'm DONE paying."</div>
+  <div class="term-example"><strong>Example:</strong> Your out-of-pocket max is <strong>$6,000</strong>. You've had a rough year — broken arm, surgery, prescriptions. Once your deductible + coinsurance + copays add up to $6,000, insurance pays <strong>100%</strong> of everything for the rest of the year. Even a $50,000 surgery = $0 for you.</div>
+</div>
+
+<h2>Copay vs. Coinsurance — The Key Difference</h2>
+
+<div class="compare">
+  <div class="compare-box">
+    <h4>💵 Copay</h4>
+    <p><strong>Flat dollar amount</strong></p>
+    <p>Always the same</p>
+    <p>You know it in advance</p>
+    <p>Usually for routine visits</p>
+    <p style="color:#9a9a9a; font-size:0.9rem; margin-top:10px;">Example: "$25 every time you see a doctor"</p>
+  </div>
+  <div class="compare-box right">
+    <h4>📊 Coinsurance</h4>
+    <p><strong>Percentage of the bill</strong></p>
+    <p>Changes based on the total</p>
+    <p>You don't know until you get the bill</p>
+    <p>Usually for bigger things (surgery, hospital)</p>
+    <p style="color:#9a9a9a; font-size:0.9rem; margin-top:10px;">Example: "You pay 20% of whatever the surgery costs"</p>
+  </div>
+</div>
+
+<h2>The Order of Everything</h2>
+<p style="color:#9a9a9a; margin-bottom:15px;">This is the order money flows when you use health insurance:</p>
+
+<div class="flow">
+  <div class="flow-step"><div class="flow-num">1</div><div><strong>Premium</strong> — You pay this every month, rain or shine. This keeps your insurance active.</div></div>
+  <div class="flow-arrow">⬇️</div>
+  <div class="flow-step"><div class="flow-num">2</div><div><strong>Something happens</strong> — You get sick, break something, need surgery.</div></div>
+  <div class="flow-arrow">⬇️</div>
+  <div class="flow-step flow-highlight"><div class="flow-num">3</div><div><strong>Deductible</strong> — YOU pay the first chunk. Maybe $500, $1,000, $2,000. Insurance watches and waits.</div></div>
+  <div class="flow-arrow">⬇️</div>
+  <div class="flow-step flow-highlight"><div class="flow-num">4</div><div><strong>Coinsurance kicks in</strong> — Now you SPLIT the bills. Insurance pays 80%, you pay 20% (or whatever your plan says).</div></div>
+  <div class="flow-arrow">⬇️</div>
+  <div class="flow-step flow-green"><div class="flow-num">5</div><div><strong>Out-of-Pocket Maximum hit!</strong> — Once your total payments reach the max, insurance pays <strong>100% of everything</strong> for the rest of the year. ✅</div></div>
+</div>
+
+<div class="cheat" style="margin-top:25px; border-left: 3px solid #4ecdc4;">
+  <div style="font-size:1.5rem;">🔑</div>
+  <div><strong style="color:#4ecdc4;">Copays</strong> can happen at ANY step. You might pay a $25 copay to see a doctor even before you've met your deductible. Copays are separate from the deductible/coinsurance flow. But they DO count toward your out-of-pocket maximum.</div>
+</div>
+
+</div>
+
+<!-- SEE IT -->
+<div class="section" id="see">
+
+<h2>👀 Watch the Money Flow</h2>
+<p style="color:#9a9a9a; margin-bottom:20px;">Real scenarios showing exactly who pays what and when.</p>
+
+<div class="scenario">
+  <div class="scenario-title">Scenario 1: Simple Doctor Visit</div>
+  <p style="color:#9a9a9a; margin-bottom:15px;">Your plan: $25 copay for doctor visits</p>
+  <div class="scenario-step">
+    <div class="scenario-label">You walk into the doctor's office</div>
+    <div class="scenario-amount you-pay">You pay: $25 (copay)</div>
+    <div class="scenario-amount ins-pays">Insurance pays: the rest</div>
+    <div class="scenario-note">That's it. Simple. The copay is a flat fee — doesn't matter if the visit "costs" $150 or $300.</div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">Scenario 2: You Break Your Arm (Early in the Year)</div>
+  <p style="color:#9a9a9a; margin-bottom:15px;">Your plan: $1,000 deductible | 80/20 coinsurance | $6,000 out-of-pocket max</p>
+  <p style="color:#9a9a9a; margin-bottom:15px;">ER bill: $5,000. You haven't used any insurance yet this year.</p>
+
+  <div class="scenario-step">
+    <div class="scenario-label">Step 1: Deductible (you pay first)</div>
+    <div class="scenario-amount you-pay">You pay: $1,000</div>
+    <div class="scenario-note">Remaining bill: $5,000 - $1,000 = $4,000</div>
+  </div>
+  <div class="scenario-step">
+    <div class="scenario-label">Step 2: Coinsurance kicks in (80/20 split on the remaining $4,000)</div>
+    <div class="scenario-amount ins-pays">Insurance pays: $4,000 × 80% = $3,200</div>
+    <div class="scenario-amount you-pay">You pay: $4,000 × 20% = $800</div>
+  </div>
+  <div class="scenario-step">
+    <div class="scenario-label">YOUR TOTAL</div>
+    <div class="scenario-amount total">You paid: $1,000 + $800 = $1,800</div>
+    <div class="scenario-amount ins-pays">Insurance paid: $3,200</div>
+    <div class="scenario-note">You're $1,800 into your $6,000 out-of-pocket max. Still have $4,200 to go before insurance covers 100%.</div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">Scenario 3: Really Bad Year (Hitting the Out-of-Pocket Max)</div>
+  <p style="color:#9a9a9a; margin-bottom:15px;">Same plan: $1,000 deductible | 80/20 coinsurance | $6,000 out-of-pocket max</p>
+  <p style="color:#9a9a9a; margin-bottom:15px;">You broke your arm ($1,800 paid so far), then 3 months later you need a $30,000 surgery.</p>
+
+  <div class="scenario-step">
+    <div class="scenario-label">Already paid this year</div>
+    <div class="scenario-amount you-pay">$1,800 (from the broken arm)</div>
+    <div class="scenario-note">Deductible already met! So we go straight to coinsurance.</div>
+  </div>
+  <div class="scenario-step">
+    <div class="scenario-label">Coinsurance on the $30,000 surgery (80/20 split)</div>
+    <div class="scenario-amount you-pay">Your 20% = $30,000 × 20% = $6,000</div>
+    <div class="scenario-note">BUT WAIT — you've already paid $1,800. Your out-of-pocket max is $6,000. So you only owe $6,000 - $1,800 = $4,200 more.</div>
+  </div>
+  <div class="scenario-step">
+    <div class="scenario-label">Out-of-pocket max reached! 🎉</div>
+    <div class="scenario-amount total">Your total for the year: $6,000 (the max)</div>
+    <div class="scenario-amount ins-pays">Insurance pays: EVERYTHING else</div>
+    <div class="scenario-note">For the rest of the year, even if you need another surgery, more prescriptions, anything — insurance pays 100%. You're done.</div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">Scenario 4: Copay vs Coinsurance — Side by Side</div>
+  <p style="color:#9a9a9a; margin-bottom:15px;">Same person, two different medical events:</p>
+
+  <div class="scenario-step">
+    <div class="scenario-label">🏥 Regular doctor visit (COPAY applies)</div>
+    <div class="scenario-amount you-pay">You pay: $25 flat — always $25, every time</div>
+    <div class="scenario-note">Copay doesn't care what the visit actually costs. $25 is $25.</div>
+  </div>
+  <div class="scenario-step">
+    <div class="scenario-label">🏨 Surgery after meeting deductible (COINSURANCE applies)</div>
+    <div class="scenario-amount you-pay">$10,000 surgery × 20% = You pay $2,000</div>
+    <div class="scenario-amount ins-pays">$10,000 surgery × 80% = Insurance pays $8,000</div>
+    <div class="scenario-note">Coinsurance depends on the total bill. Bigger bill = bigger payment.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- CALCULATE IT -->
+<div class="section" id="calc">
+
+<h2>🧮 Insurance Calculator</h2>
+<p style="color:#9a9a9a; margin-bottom:20px;">Plug in numbers and see exactly who pays what.</p>
+
+<div class="calc">
+  <div class="calc-title">Enter Your Numbers</div>
+  <div class="calc-row">
+    <div class="calc-label">Your deductible ($):</div>
+    <input class="calc-input" type="number" id="calcDeductible" value="1000">
+  </div>
+  <div class="calc-row">
+    <div class="calc-label">Your coinsurance (your %):</div>
+    <input class="calc-input" type="number" id="calcCoins" value="20">
+  </div>
+  <div class="calc-row">
+    <div class="calc-label">Out-of-pocket max ($):</div>
+    <input class="calc-input" type="number" id="calcOOP" value="6000">
+  </div>
+  <div class="calc-row">
+    <div class="calc-label">Total medical bill ($):</div>
+    <input class="calc-input" type="number" id="calcBill" value="5000">
+  </div>
+  <div class="calc-row">
+    <div class="calc-label">Already paid this year ($):</div>
+    <input class="calc-input" type="number" id="calcPaid" value="0">
+  </div>
+  <button class="calc-btn" onclick="calculate()">Calculate Who Pays What</button>
+  <div class="calc-result" id="calcResult"></div>
+</div>
+
+</div>
+
+<!-- TEST IT -->
+<div class="section" id="quiz">
+
+<h2>📝 Insurance Quiz</h2>
+<p style="color:#9a9a9a; margin-bottom:20px;">15 questions focused on insurance. Tap the right answer.</p>
+<div class="score-bar"><div class="score-num" id="scoreQ">0/15</div><div class="score-label">Score</div></div>
+<div id="quizArea"></div>
+
+</div>
+
+</div>
+
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function calculate() {
+  const ded = Number(document.getElementById('calcDeductible').value);
+  const coins = Number(document.getElementById('calcCoins').value) / 100;
+  const oop = Number(document.getElementById('calcOOP').value);
+  const bill = Number(document.getElementById('calcBill').value);
+  const paid = Number(document.getElementById('calcPaid').value);
+
+  let youPay = 0;
+  let insPay = 0;
+  let remaining = bill;
+  let steps = '';
+
+  // Step 1: Deductible
+  const dedRemaining = Math.max(0, ded - paid);
+  if (dedRemaining > 0) {
+    const dedPay = Math.min(remaining, dedRemaining);
+    youPay += dedPay;
+    remaining -= dedPay;
+    steps += '<div style="margin:8px 0;"><strong style="color:#ff6b6b;">Deductible:</strong> You pay $' + dedPay.toLocaleString() + '</div>';
+  } else {
+    steps += '<div style="margin:8px 0;"><strong style="color:#4ecdc4;">Deductible:</strong> Already met! ✅</div>';
+  }
+
+  // Step 2: Coinsurance
+  if (remaining > 0) {
+    const yourShare = remaining * coins;
+    const insShare = remaining * (1 - coins);
+    const totalSoFar = paid + youPay + yourShare;
+
+    if (totalSoFar > oop) {
+      const youPayBeforeMax = oop - paid - youPay;
+      youPay += Math.max(0, youPayBeforeMax);
+      insPay += remaining - Math.max(0, youPayBeforeMax);
+      steps += '<div style="margin:8px 0;"><strong style="color:#ff6b6b;">Coinsurance (' + (coins*100) + '%):</strong> You pay $' + Math.max(0, youPayBeforeMax).toLocaleString() + ' then HIT YOUR OUT-OF-POCKET MAX! 🎉</div>';
+      steps += '<div style="margin:8px 0;"><strong style="color:#4ecdc4;">Insurance covers the rest:</strong> $' + (remaining - Math.max(0, youPayBeforeMax)).toLocaleString() + '</div>';
+    } else {
+      youPay += yourShare;
+      insPay += insShare;
+      steps += '<div style="margin:8px 0;"><strong style="color:#ff6b6b;">Coinsurance (' + (coins*100) + '% of $' + remaining.toLocaleString() + '):</strong> You pay $' + yourShare.toLocaleString() + '</div>';
+      steps += '<div style="margin:8px 0;"><strong style="color:#4ecdc4;">Insurance pays (' + ((1-coins)*100) + '%):</strong> $' + insShare.toLocaleString() + '</div>';
+    }
+  }
+
+  const result = document.getElementById('calcResult');
+  result.style.display = 'block';
+  result.innerHTML = '<h3 style="color:#f0c040; margin-bottom:12px;">Results</h3>' + steps +
+    '<div style="margin-top:15px; padding-top:15px; border-top:1px solid #2a2a45;">' +
+    '<div style="font-size:1.3rem; font-weight:700; color:#ff6b6b;">You pay total: $' + youPay.toLocaleString() + '</div>' +
+    '<div style="font-size:1.3rem; font-weight:700; color:#4ecdc4;">Insurance pays: $' + insPay.toLocaleString() + '</div>' +
+    '<div style="margin-top:8px; color:#9a9a9a; font-size:0.85rem;">Year-to-date out-of-pocket: $' + (paid + youPay).toLocaleString() + ' of $' + oop.toLocaleString() + ' max</div>' +
+    '</div>';
+}
+
+// Quiz
+const quizData = [
+  {q:"Your monthly payment to keep insurance active is called:", o:["Deductible","Premium","Copay","Coinsurance"], a:1},
+  {q:"You pay $25 every time you visit the doctor. This is a:", o:["Deductible","Premium","Copay","Coinsurance"], a:2},
+  {q:"After your deductible, you pay 20% and insurance pays 80%. The 20% is your:", o:["Copay","Premium","Deductible","Coinsurance"], a:3},
+  {q:"The amount you pay BEFORE insurance starts helping is the:", o:["Copay","Deductible","Premium","Out-of-pocket maximum"], a:1},
+  {q:"Once you hit this number, insurance pays 100% for the rest of the year:", o:["Deductible","Premium","Copay","Out-of-pocket maximum"], a:3},
+  {q:"Your deductible is $1,000. You have a $3,000 ER bill. How much do YOU pay first?", o:["$3,000","$0","$1,000","$2,000"], a:2},
+  {q:"After meeting your $1,000 deductible on a $3,000 bill, $2,000 remains. With 80/20 coinsurance, you pay:", o:["$2,000","$400","$1,600","$800"], a:1},
+  {q:"What's the total YOU pay on that $3,000 bill? ($1,000 deductible + 20% of $2,000)", o:["$1,000","$1,400","$3,000","$2,000"], a:1},
+  {q:"Copay is a FLAT DOLLAR amount. Coinsurance is a:", o:["Flat dollar amount too","Monthly payment","Percentage of the bill","Type of deductible"], a:2},
+  {q:"Which do you pay even if you never see a doctor?", o:["Copay","Deductible","Premium","Coinsurance"], a:2},
+  {q:"Your out-of-pocket max is $6,000 and you've paid $5,500 so far this year. You get a $2,000 bill. You owe:", o:["$2,000","$500","$1,000","$0"], a:1},
+  {q:"Which comes FIRST in the payment order?", o:["Coinsurance","Out-of-pocket max","Copay","Deductible"], a:3},
+  {q:"Your plan is 70/30. On a $1,000 bill after the deductible, insurance pays:", o:["$300","$700","$1,000","$30"], a:1},
+  {q:"Copays count toward your out-of-pocket maximum. True or false?", o:["True","False"], a:0},
+  {q:"Your deductible is $2,000 and you've only spent $500 this year. You get a $1,000 bill. Insurance pays:", o:["$800","$500","$0 — you haven't met your deductible yet","$1,000"], a:2}
+];
+
+let score = 0;
+const area = document.getElementById('quizArea');
+quizData.forEach((q, i) => {
+  const div = document.createElement('div');
+  div.className = 'quiz-q';
+  div.innerHTML = '<p>' + (i+1) + '. ' + q.q + '</p>' +
+    q.o.map((o, j) => '<button class="quiz-opt" onclick="checkQ(this,' + j + ',' + q.a + ')">' + o + '</button>').join('');
+  area.appendChild(div);
+});
+
+function checkQ(btn, sel, correct) {
+  const parent = btn.parentElement;
+  if (parent.dataset.done) return;
+  parent.dataset.done = 'true';
+  const btns = parent.querySelectorAll('.quiz-opt');
+  if (sel === correct) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    btns[correct].classList.add('reveal');
+  }
+  btns.forEach(b => b.style.pointerEvents = 'none');
+  document.getElementById('scoreQ').textContent = score + '/15';
+}
+</script>
+</body>
+</html>
