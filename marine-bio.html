@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marine Bio Final Study Guide — Meredith</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lexend',sans-serif;background:#0a1628;color:#e8e6e3;line-height:1.8;font-size:18px}
+.container{max-width:700px;margin:0 auto;padding:20px}
+h1{font-size:1.8rem;text-align:center;color:#00bcd4;margin:30px 0 5px}
+h2{font-size:1.4rem;color:#00bcd4;margin:35px 0 15px;padding-bottom:8px;border-bottom:2px solid #1a3a5c}
+.subtitle{text-align:center;color:#9a9a9a;font-size:.95rem;margin-bottom:30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:25px;position:sticky;top:0;background:#0a1628;padding:12px 0;z-index:10}
+.tab{padding:8px 14px;border-radius:8px;border:1px solid #1a3a5c;background:#0d1f3c;color:#9a9a9a;cursor:pointer;font-family:'Lexend',sans-serif;font-size:.8rem;font-weight:500;transition:all .2s}
+.tab:hover,.tab.active{background:#00bcd4;color:#0a1628;border-color:#00bcd4}
+.section{display:none}.section.active{display:block}
+.card{background:#0d1f3c;border:1px solid #1a3a5c;border-radius:12px;padding:18px;margin:12px 0;cursor:pointer;transition:all .2s}
+.card:hover{border-color:#00bcd4}
+.card-term{font-weight:500;font-size:1rem;color:#fff}
+.card-term .num{color:#00bcd4;font-size:.8rem;margin-right:8px}
+.card-def{margin-top:12px;padding-top:12px;border-top:1px solid #1a3a5c;display:none}
+.card-def.show{display:block}
+.card-def strong{color:#00bcd4;font-size:1.1rem}
+.quiz-q{background:#0d1f3c;border:1px solid #1a3a5c;border-radius:12px;padding:18px;margin:12px 0}
+.quiz-q p{font-weight:500;margin-bottom:10px}
+.quiz-opt{display:block;padding:10px 14px;margin:5px 0;border-radius:8px;border:1px solid #1a3a5c;background:#0a1628;cursor:pointer;transition:all .2s;font-family:'Lexend',sans-serif;font-size:.95rem;color:#e8e6e3;width:100%;text-align:left}
+.quiz-opt:hover{border-color:#00bcd4}
+.quiz-opt.correct{background:#0a3628;border-color:#00bcd4;color:#00bcd4}
+.quiz-opt.wrong{background:#3a0a0a;border-color:#ff4444;color:#ff6666}
+.quiz-opt.reveal{background:#0a3628;border-color:#00bcd4}
+.score-bar{background:#0d1f3c;border-radius:12px;padding:18px;margin:18px 0;text-align:center}
+.score-num{font-size:2.2rem;font-weight:700;color:#00bcd4}
+.score-label{color:#9a9a9a;font-size:.85rem}
+.search{width:100%;padding:12px 16px;border-radius:8px;border:1px solid #1a3a5c;background:#0d1f3c;color:#fff;font-family:'Lexend',sans-serif;font-size:1rem;margin-bottom:15px}
+.search:focus{outline:none;border-color:#00bcd4}
+.search::placeholder{color:#666}
+.stat{background:#0d1f3c;border-radius:12px;padding:15px;margin:10px 0;text-align:center}
+.stat-num{font-size:1.8rem;font-weight:700;color:#00bcd4}
+.stat-label{color:#9a9a9a;font-size:.8rem}
+@media(max-width:600px){body{font-size:16px}.tabs{gap:4px}.tab{padding:6px 10px;font-size:.75rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🐠 Marine Bio Final</h1>
+<p class="subtitle">Meredith's Study Guide — 162 Terms<br>Tap any card to reveal the answer</p>
+
+<div class="tabs">
+<div class="tab active" onclick="showS('all')">📖 All Cards</div>
+<div class="tab" onclick="showS('quiz')">📝 Quiz</div>
+<div class="tab" onclick="showS('tips')">💡 Tips</div>
+</div>
+
+<!-- ALL CARDS -->
+<div class="section active" id="all">
+<h2>🐠 All 162 Terms</h2>
+<input type="text" class="search" placeholder="Search terms..." oninput="filterCards(this.value)">
+<div class="stat"><div class="stat-num">162</div><div class="stat-label">terms to know</div></div>
+<div id="cardContainer">
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#1</span> Longitude lines are all parallel to each other (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#2</span> Most of the land on earth is located in the northern hemisphere (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#3</span> Most of Africa is in the Southern hemisphere (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#4</span> Latitude lines are all parallel to each other (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#5</span> The current classification system was devised by:</div><div class="card-def"><p><strong>Linnaeus</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#6</span> Why do scientists organize living things into groups?</div><div class="card-def"><p><strong>so that the organisms are easier to study</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#7</span> Which of these best describes the Sargasso Sea?</div><div class="card-def"><p><strong>Area of the Atlantic surrounded by clockwise flow</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#8</span> A particular level in a classification system is called a</div><div class="card-def"><p><strong>taxon</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#9</span> The surface water temperature near the equator is warmer than at the poles. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#10</span> What is the broadest classification level?</div><div class="card-def"><p><strong>kingdom</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#11</span> What is binomial nomenclature?</div><div class="card-def"><p><strong>Naming system in which each organism is given a two-part name</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#12</span> Polynomial classification has recently begun to replace the binomial system (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#13</span> What is taxonomy?</div><div class="card-def"><p><strong>the scientific study of how living things are classified</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#14</span> The Atlantic Ocean is the largest ocean on earth (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#15</span> The equator is a meridian with 0 degree longitude. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#16</span> The equator is parallel to the prime meridian (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#17</span> Who had ships called &quot;junks&quot; that were 400 feet long and carried tons of cargo?</div><div class="card-def"><p><strong>Chinese</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#18</span> A phylogenetic tree shows evolutionary relationships among organisms (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#19</span> In printed scientific names, only the ________ is capitalized.</div><div class="card-def"><p><strong>genus</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#20</span> The Vikings came to North America 500 years before Columbus (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#21</span> In the current taxonomic system, families are grouped into</div><div class="card-def"><p><strong>orders</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#22</span> An organism&#39;s scientific name consists of:</div><div class="card-def"><p><strong>its genus name and its species name</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#23</span> A related group of genera compromise</div><div class="card-def"><p><strong>a family</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#24</span> The international date line runs straight through many countries (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#25</span> Which classification level is broader than the phylum level?</div><div class="card-def"><p><strong>kingdom</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#26</span> Bath sponges have a skeleton made of:</div><div class="card-def"><p><strong>protein sponge fibers</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#27</span> The Cnidarian body form specialized for sessile existence is the:</div><div class="card-def"><p><strong>polyp</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#28</span> The phylum name for sponges is ____________ which means ___________.</div><div class="card-def"><p><strong>porifera; pore-bearer</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#29</span> Hydra capture their prey with their:</div><div class="card-def"><p><strong>basal disk</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#30</span> Sea anemones belong to the class:</div><div class="card-def"><p><strong>Anthozoa</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#31</span> Cnidarians have a _____________ symmetrical body plan.</div><div class="card-def"><p><strong>radially</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#32</span> Sponges and all filter feeders eat:</div><div class="card-def"><p><strong>all particulate matter suspended in the water</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#33</span> The characteristics common to all Cnidarians include all of the following EXCEPT:</div><div class="card-def"><p><strong>polyps</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#34</span> Both feeding and reproduction in sponges involve:</div><div class="card-def"><p><strong>collar cells</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#35</span> All of the following features are shared by Cnidarians EXCEPT:</div><div class="card-def"><p><strong>complete digestive tract with 2 openings</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#36</span> All Cnidarians...</div><div class="card-def"><p><strong>have flexible tentacles</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#37</span> Which of these features do all sponges share?</div><div class="card-def"><p><strong>marine</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#38</span> The nematocysts of a sea anemone are located on its:</div><div class="card-def"><p><strong>tentacles</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#39</span> Cnidarians were the first animals with a mouth and stomach (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#40</span> All of the following animals have radial symmetry EXCEPT:</div><div class="card-def"><p><strong>sponges</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#41</span> Stinging structures found in the tentacles of Cnidarians are called:</div><div class="card-def"><p><strong>nematocysts</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#42</span> Corals that build reefs are ______________ organisms.</div><div class="card-def"><p><strong>colonial</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#43</span> Hydra can move along a surface by:</div><div class="card-def"><p><strong>somersaulting</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#44</span> Jellyfish swimming motion actually helps them bring food to their mouth (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#45</span> A hydra shows:</div><div class="card-def"><p><strong>radial symmetry</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#46</span> An example of an animal from the class Anthozoa is</div><div class="card-def"><p><strong>reef coral</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#47</span> There is a jellyfish in Japan that can rejuvenate and become young again, over and over. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#48</span> Sea anemones belong to the same phylum as:</div><div class="card-def"><p><strong>jellies</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#49</span> Portugese Man-o-War are:</div><div class="card-def"><p><strong>medusas</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#50</span> Corals have __________________ skeletons that may form coral reefs.</div><div class="card-def"><p><strong>calcium carbonate</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#51</span> Sponges and sea anemones are in the same phylum (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#52</span> Sponges are:</div><div class="card-def"><p><strong>filter feeders</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#53</span> All animals contain collagen (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#54</span> The first animal was a sea anemone (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#55</span> In bilaterally symmetrical animals, which of the following is NOT correctly paired?</div><div class="card-def"><p><strong>ventral--brain</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#56</span> Most Cnidarians are specialized as:</div><div class="card-def"><p><strong>carnivores</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#57</span> Spongin and spicules are important to a sponge because they:</div><div class="card-def"><p><strong>provide support</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#58</span> Cnidarians expel undigested food and waste through the:</div><div class="card-def"><p><strong>gastrula</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#59</span> In Cnidarians, the body form that is specialized for a mobile existence is called a:</div><div class="card-def"><p><strong>medusa</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#60</span> All invertebrates:</div><div class="card-def"><p><strong>have no backbone</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#61</span> Through the process of regeneration, sponges have the ability to:</div><div class="card-def"><p><strong>replace missing parts</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#62</span> The largest jellyfish, Lion&#39;s Mane Jelly, is the one with the most deadly venom (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#63</span> There are a few anemones that can &quot;swim&quot; to escape danger (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#64</span> Which of the following types of cells and structures of a sponge does NOT match the function?</div><div class="card-def"><p><strong>collar cells--structures for support</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#65</span> In bilaterally symmetrical animals, which of the following is NOT correctly paired?</div><div class="card-def"><p><strong>Ventral-brain</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#66</span> When squid mate, which of the following is true?</div><div class="card-def"><p><strong>the male hands over the sperm package and then soon after dies, leaving the female to guard the eggs alone</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#67</span> Deposit-feeding animals feed on:</div><div class="card-def"><p><strong>organic matter that settles on the bottom</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#68</span> All Mollusks:</div><div class="card-def"><p><strong>have a soft body covered by a mantle</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#69</span> Which of the following are NOT correctly paired?</div><div class="card-def"><p><strong>Class-Gastropoda--mussels</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#70</span> The radula in Mollusks is part of the:</div><div class="card-def"><p><strong>digestive system</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#71</span> Nudibranchs are members of which Class of Mollusks?</div><div class="card-def"><p><strong>gastropods</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#72</span> A single individual that possesses both male and female sex organs is called:</div><div class="card-def"><p><strong>Hermaphrodite</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#73</span> All cephalopods lack a shell (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#74</span> In which of the following types of Mollusks does external fertilization occur?</div><div class="card-def"><p><strong>Clam</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#75</span> A hemocoel is part of:</div><div class="card-def"><p><strong>an open circulatory system</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#76</span> Which of the following Mollusk structures usually secretes the shell?</div><div class="card-def"><p><strong>Mantle</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#77</span> A scallop is classified into which phylum?</div><div class="card-def"><p><strong>Bivalvia</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#78</span> The chambered nautilus is the only existing cephalopod that has:</div><div class="card-def"><p><strong>An outer shell</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#79</span> The tongue-like strip used by snails to feed is called a:</div><div class="card-def"><p><strong>Radula</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#80</span> Gills are organs specialized for:</div><div class="card-def"><p><strong>Gas exchange</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#81</span> Most Bivalves are:</div><div class="card-def"><p><strong>Filter feeders</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#82</span> The internal support structure of a squid is called:</div><div class="card-def"><p><strong>pen</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#83</span> Slugs are members of the class:</div><div class="card-def"><p><strong>Gastropoda</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#84</span> Squids and octopuses are filter feeders. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#85</span> The eyes of a snail are located at the end of tentacles on the head. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#86</span> Scallops have the ability to move through the water. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#87</span> Octopuses can only use jet propulsion to escape danger. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#88</span> Snails have a closed circulatory system. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#89</span> All Gastropods have some sort of shell. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#90</span> Many Gastropods have primitive eyes. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#91</span> There are no Cephalopods with an algae-scraping radula. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#92</span> All Mollusks perform external fertilization. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#93</span> Gastropod means &quot;feeding foot&quot;. (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#94</span> Cephalopod means &quot;head foot&quot;. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#95</span> Gastropods are also known as the Univalves. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#96</span> Gastropods have a hemocoel where they digest they food. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#97</span> Squid use their ink to escape from a predator. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#98</span> Squid can change color to show their emotions. (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#99</span> Adult Echinoderms have pentraradial symmetry (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#100</span> If you cut a sea star in half through the middle, only one of the piece will regrow into a whole star (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#101</span> Which of the following classes contain animals that evert their stomachs to digest food outside of their body allowing them to eat food much bigger than themselves?</div><div class="card-def"><p><strong>e. Asteroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#102</span> Asteroidea</div><div class="card-def"><p><strong>The largest class of Echinoderms</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#103</span> a. Ophiuroidea</div><div class="card-def"><p><strong>b. Crinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#104</span> c. Holothuroidea</div><div class="card-def"><p><strong>d. Echinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#105</span> e. Asteroidea</div><div class="card-def"><p><strong>Asteroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#106</span> Class name means &quot;lily-like&quot;</div><div class="card-def"><p><strong>e. Asteroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#107</span> Crinoidea</div><div class="card-def"><p><strong>Class name means &quot;snake-like&quot;</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#108</span> a. Echinoidea</div><div class="card-def"><p><strong>b. Holothuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#109</span> c. Asteroidea</div><div class="card-def"><p><strong>d. Crinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#110</span> e. Ophiuroidea</div><div class="card-def"><p><strong>Ophiuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#111</span> Class name means &quot;hedgehog-like&quot;</div><div class="card-def"><p><strong>e. Ophiuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#112</span> Echinoidea</div><div class="card-def"><p><strong>Animals in this class eviscerate when threatened</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#113</span> a. Asteroidea</div><div class="card-def"><p><strong>b. Ophiuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#114</span> c. Echinoidea</div><div class="card-def"><p><strong>d. Holothuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#115</span> e. Crinoidea</div><div class="card-def"><p><strong>Holothuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#116</span> In sea stars, water enters through the madreporite(sieve plate) (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#117</span> Sea stars can regenerate missing parts, sometimes even whole arms (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#118</span> Class that contains feather stars</div><div class="card-def"><p><strong>e. Crinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#119</span> Crinoidea</div><div class="card-def"><p><strong>Contains brittle stars</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#120</span> a. Ophiuroidea</div><div class="card-def"><p><strong>b. Crinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#121</span> c. Holothuroidea</div><div class="card-def"><p><strong>d. Asteroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#122</span> e. Echinoidea</div><div class="card-def"><p><strong>Ophiuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#123</span> Larval Echinoderms have radial symmetry (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#124</span> Contain sand dollars</div><div class="card-def"><p><strong>e. Holothuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#125</span> Echinoidea</div><div class="card-def"><p><strong>Contains sea urchins</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#126</span> a. Holothuroidea</div><div class="card-def"><p><strong>b. Crinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#127</span> c. Asteroidea</div><div class="card-def"><p><strong>d. Echinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#128</span> e. Ophiuroidea</div><div class="card-def"><p><strong>Echinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#129</span> All Echinoderms have tube feet (True or False)</div><div class="card-def"><p><strong>True</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#130</span> Eats clams, oysters, worms, and other slow animals</div><div class="card-def"><p><strong>e. Holothuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#131</span> Asteroidea</div><div class="card-def"><p><strong>The surface where the mouth of the sea star is located is called the dorsal surface</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#132</span> True or False</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#133</span> Has no endoskeleton</div><div class="card-def"><p><strong>e. Echinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#134</span> Holothuroidea</div><div class="card-def"><p><strong>Class name means &quot;water polyp-like&quot;</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#135</span> a. Holothuroidea</div><div class="card-def"><p><strong>b. Crinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#136</span> c. Ophiuroidea</div><div class="card-def"><p><strong>d. Echinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#137</span> e. Asteroidea</div><div class="card-def"><p><strong>Holothuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#138</span> Class name means &quot;star-like&quot;</div><div class="card-def"><p><strong>e. Ophiuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#139</span> Asteroidea</div><div class="card-def"><p><strong>A brittle star is most closely related to which of the following Echinoderms?</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#140</span> a. feather star</div><div class="card-def"><p><strong>b. sea star</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#141</span> c. sea biscuit</div><div class="card-def"><p><strong>d. basket star</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#142</span> basket star</div><div class="card-def"><p><strong>The place where water enter the sea star is on the oral surface</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#143</span> True or False</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#144</span> Body is on a long stalk that is attached to rocks</div><div class="card-def"><p><strong>e. Ophiuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#145</span> Crinoidea</div><div class="card-def"><p><strong>Contains sea cucumbers</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#146</span> a. Ophiuroidea</div><div class="card-def"><p><strong>b. Echinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#147</span> c. Crinoidea</div><div class="card-def"><p><strong>d. Asteroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#148</span> e. Holothuroidea</div><div class="card-def"><p><strong>Holothuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#149</span> Most closely resemble the oldest Echinoderm fossils of the Cambrian period</div><div class="card-def"><p><strong>e. Ophiuroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#150</span> Crinoidea</div><div class="card-def"><p><strong>There are no Echinoderms that humans eat</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#151</span> True or False</div><div class="card-def"><p><strong>False</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#152</span> Sea lilies are most closely related to which of the following Echinoderms?</div><div class="card-def"><p><strong>feather star</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#153</span> Contains basket stars</div><div class="card-def"><p><strong>e. Echinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#154</span> Ophiuroidea</div><div class="card-def"><p><strong>A sand dollar is most closely related to which of the following Echinoderms?</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#155</span> a. sea cucumber</div><div class="card-def"><p><strong>b. brittle star</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#156</span> c. sea urchin</div><div class="card-def"><p><strong>d. sea star</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#157</span> sea urchin</div><div class="card-def"><p><strong>Contains sea stars</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#158</span> a. Ophiuroidea</div><div class="card-def"><p><strong>b. Asteroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#159</span> c. Echinoidea</div><div class="card-def"><p><strong>d. Crinoidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#160</span> e. Holothuroidea</div><div class="card-def"><p><strong>Asteroidea</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#161</span> A sea star is most closely related to which of the following Echinoderms?</div><div class="card-def"><p><strong>brittle star</strong></p></div></div>
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#162</span> Sea stars and sea urchins have gills similar to squid (True or False)</div><div class="card-def"><p><strong>False</strong></p></div></div>
+
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+<h2>📝 Practice Quiz</h2>
+<p style="color:#9a9a9a;margin-bottom:15px;">25 questions from the flashcard set. Tap the right answer.</p>
+<div class="score-bar"><div class="score-num" id="scoreQ">0/25</div><div class="score-label">Score</div></div>
+<div id="quizArea"></div>
+</div>
+
+<!-- TIPS -->
+<div class="section" id="tips">
+<h2>💡 Study Tips for Marine Bio</h2>
+<div style="background:#0d1f3c;border-radius:12px;padding:20px;margin:15px 0;">
+<ul style="padding-left:20px;">
+<li style="margin:12px 0;"><strong>⏱️ 15-minute chunks.</strong> Set a timer. Study for 15 min, break for 5.</li>
+<li style="margin:12px 0;"><strong>🔍 Use the search bar.</strong> Type a topic (like "mollusc" or "latitude") to filter just those cards.</li>
+<li style="margin:12px 0;"><strong>🗣️ Say it out loud.</strong> Read the question, say the answer, then tap to check.</li>
+<li style="margin:12px 0;"><strong>🎯 Focus on what you get wrong.</strong> Take the quiz, note which you miss, then search for those topics in the cards.</li>
+<li style="margin:12px 0;"><strong>🧠 Group by topic.</strong> Search "classification" to study all taxonomy. Search "ocean" for geography. Search "mollusc" for organisms.</li>
+<li style="margin:12px 0;"><strong>📝 Take the quiz AFTER cards.</strong> Study cards first, then test yourself.</li>
+<li style="margin:12px 0;"><strong>😴 Sleep on it.</strong> Study tonight, review in the morning. Your brain organizes info while you sleep.</li>
+</ul>
+</div>
+<div style="background:#0d1f3c;border-radius:12px;padding:20px;margin:15px 0;">
+<h3 style="color:#00bcd4;margin-bottom:10px;">🔍 Search Shortcuts</h3>
+<p style="color:#9a9a9a;">Type these in the search bar to filter by topic:</p>
+<ul style="padding-left:20px;color:#9a9a9a;">
+<li><strong style="color:#00bcd4;">latitude / longitude</strong> — geography terms</li>
+<li><strong style="color:#00bcd4;">classification / taxonomy</strong> — how organisms are organized</li>
+<li><strong style="color:#00bcd4;">ocean / atlantic / pacific</strong> — ocean facts</li>
+<li><strong style="color:#00bcd4;">mollusc / echino / cnidari</strong> — organism groups</li>
+<li><strong style="color:#00bcd4;">true / false</strong> — all True/False questions</li>
+</ul>
+</div>
+</div>
+
+</div>
+<script>
+function showS(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');event.target.classList.add('active');window.scrollTo(0,0)}
+function toggleD(c){c.querySelector('.card-def').classList.toggle('show')}
+function filterCards(q){const cards=document.querySelectorAll('#cardContainer .card');const ql=q.toLowerCase();cards.forEach(c=>{const text=c.textContent.toLowerCase();c.style.display=text.includes(ql)?'':'none'})}
+
+const qd=[{"q":"Longitude lines are all parallel to each other","o":["True","False"],"a":1},{"q":"Most of the land on earth is located in the northern hemisphere","o":["True","False"],"a":0},{"q":"Most of Africa is in the Southern hemisphere","o":["True","False"],"a":1},{"q":"Latitude lines are all parallel to each other","o":["True","False"],"a":0},{"q":"The current classification system was devised by:","o":["Darwin","Linnaeus","Plato","Aristotle"],"a":1},{"q":"Why do scientists organize living things into groups?","o":["so they can find them in the wild more easily","so that the organisms are easier to study","so they can make sense of the variety of rocks on Earth","so products from living things can be easily found in grocery stores"],"a":1},{"q":"Which of these best describes the Sargasso Sea?","o":["Area of the Pacific surrounded by clockwise flow","Area of the Atlantic surrounded by clockwise flow","Area of the Pacific surrounded by counter-clockwise flow","Area of the Atlantic surrounded by counter-clockwise flow"],"a":1},{"q":"A particular level in a classification system is called a","o":["phylum","species","taxon","genus"],"a":2},{"q":"The surface water temperature near the equator is warmer than at the poles.","o":["True","False"],"a":0},{"q":"What is the broadest classification level?","o":["species","phylum","kingdom","family"],"a":2},{"q":"What is binomial nomenclature?","o":["Classifying organisms into seven levels","Naming system in which each organism is given a two-part name","The naming system developed by Aristotle","Grouping animals based on how they move"],"a":1},{"q":"Polynomial classification has recently begun to replace the binomial system","o":["True","False"],"a":1},{"q":"What is taxonomy?","o":["the name of Aristotle's classification system","the process of observing an organism's behavior","the scientific study of how living things are classified","the process used by geologists to classify rocks"],"a":2},{"q":"The Atlantic Ocean is the largest ocean on earth","o":["True","False"],"a":1},{"q":"The equator is a meridian with 0 degree longitude.","o":["True","False"],"a":1},{"q":"The equator is parallel to the prime meridian","o":["True","False"],"a":1},{"q":"Who had ships called \"junks\" that were 400 feet long and carried tons of cargo?","o":["Vikings","Chinese","Greeks","Egyptians"],"a":1},{"q":"A phylogenetic tree shows evolutionary relationships among organisms","o":["True","False"],"a":0},{"q":"In printed scientific names, only the ________ is capitalized.","o":["genus","species","kingdom","phylum"],"a":0},{"q":"The Vikings came to North America 500 years before Columbus","o":["True","False"],"a":0},{"q":"In the current taxonomic system, families are grouped into","o":["phyla","kingdoms","orders","classes"],"a":2},{"q":"An organism's scientific name consists of:","o":["its class name and its family name","its genus name and its species name","its kingdom name and its species name","its phylum name and its species name"],"a":1},{"q":"A related group of genera compromise","o":["a class","an order","a family","a phylum"],"a":2},{"q":"The international date line runs straight through many countries","o":["True","False"],"a":1},{"q":"Which classification level is broader than the phylum level?","o":["order","class","family","kingdom"],"a":3}];
+let sc=0;const ar=document.getElementById('quizArea');
+qd.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz-q';d.innerHTML='<p>'+(i+1)+'. '+q.q+'</p>'+q.o.map((o,j)=>'<button class="quiz-opt" onclick="ck(this,'+j+','+q.a+')">'+o+'</button>').join('');ar.appendChild(d)});
+function ck(b,s,c){const p=b.parentElement;if(p.dataset.d)return;p.dataset.d='1';const bs=p.querySelectorAll('.quiz-opt');if(s===c){b.classList.add('correct');sc++}else{b.classList.add('wrong');bs[c].classList.add('reveal')}bs.forEach(x=>x.style.pointerEvents='none');document.getElementById('scoreQ').textContent=sc+'/'+qd.length}
+</script>
+</body>
+</html>
