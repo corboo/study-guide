@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking & Taxes Study Guide — Meredith</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lexend',sans-serif;background:#1a1a2e;color:#e8e6e3;line-height:1.8;font-size:18px}
+.container{max-width:700px;margin:0 auto;padding:20px}
+h1{font-size:1.8rem;text-align:center;color:#f0c040;margin:30px 0 5px}
+h2{font-size:1.4rem;color:#f0c040;margin:35px 0 15px;padding-bottom:8px;border-bottom:2px solid #2a2a45}
+.subtitle{text-align:center;color:#9a9a9a;font-size:.95rem;margin-bottom:30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:25px;position:sticky;top:0;background:#1a1a2e;padding:12px 0;z-index:10}
+.tab{padding:8px 14px;border-radius:8px;border:1px solid #2a2a45;background:#12121f;color:#9a9a9a;cursor:pointer;font-family:'Lexend',sans-serif;font-size:.8rem;font-weight:500;transition:all .2s}
+.tab:hover,.tab.active{background:#f0c040;color:#1a1a2e;border-color:#f0c040}
+.section{display:none}.section.active{display:block}
+.card{background:#12121f;border:1px solid #2a2a45;border-radius:12px;padding:18px;margin:12px 0;cursor:pointer;transition:all .2s}
+.card:hover{border-color:#f0c040}
+.card.star{border-left:4px solid #f0c040}
+.card-term{font-weight:600;font-size:1.05rem;color:#fff;display:flex;align-items:center;gap:8px}
+.card-term .let{color:#f0c040;font-size:.8rem;min-width:28px}
+.card-def{margin-top:12px;padding-top:12px;border-top:1px solid #2a2a45;display:none}
+.card-def.show{display:block}
+.card-trick{color:#4ecdc4;font-size:.9rem;font-style:italic;margin-top:6px}
+.example{background:#0d1b2a;border-left:3px solid #4ecdc4;padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:.95rem}
+.example strong{color:#4ecdc4}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.compare-box{background:#12121f;border-radius:12px;padding:16px;border-top:3px solid #f0c040}
+.compare-box h4{color:#f0c040;margin-bottom:8px;font-size:1rem}
+.compare-box.right{border-top-color:#4ecdc4}
+.compare-box.right h4{color:#4ecdc4}
+.quiz-q{background:#12121f;border:1px solid #2a2a45;border-radius:12px;padding:18px;margin:12px 0}
+.quiz-q p{font-weight:500;margin-bottom:10px}
+.quiz-opt{display:block;padding:10px 14px;margin:5px 0;border-radius:8px;border:1px solid #2a2a45;background:#1a1a2e;cursor:pointer;transition:all .2s;font-family:'Lexend',sans-serif;font-size:.95rem;color:#e8e6e3;width:100%;text-align:left}
+.quiz-opt:hover{border-color:#f0c040}
+.quiz-opt.correct{background:#1a4a2e;border-color:#4ecdc4;color:#4ecdc4}
+.quiz-opt.wrong{background:#4a1a1a;border-color:#ff4444;color:#ff6666}
+.quiz-opt.reveal{background:#1a4a2e;border-color:#4ecdc4}
+.score-bar{background:#12121f;border-radius:12px;padding:18px;margin:18px 0;text-align:center}
+.score-num{font-size:2.2rem;font-weight:700;color:#f0c040}
+.score-label{color:#9a9a9a;font-size:.85rem}
+@media(max-width:600px){body{font-size:16px}.compare{grid-template-columns:1fr}.tabs{gap:4px}.tab{padding:6px 10px;font-size:.75rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🏦 Banking & Taxes</h1>
+<p class="subtitle">Meredith's Study Guide — 52 Terms A-Z<br>Tap any card to reveal the answer<br>Congrats on the B+! Let's keep it going 🎯</p>
+
+<div class="tabs">
+<div class="tab active" onclick="showS('banking')">🏦 Banking</div>
+<div class="tab" onclick="showS('taxes')">🏛️ Taxes</div>
+<div class="tab" onclick="showS('money')">💵 Money & Gov</div>
+<div class="tab" onclick="showS('pairs')">🔄 Key Pairs</div>
+<div class="tab" onclick="showS('quiz')">📝 Quiz</div>
+</div>
+
+<!-- BANKING -->
+<div class="section active" id="banking">
+<h2>🏦 Banking Terms</h2>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">B</span> ⭐ APR (Annual Percentage Rate)</div><div class="card-def"><p>The yearly cost of BORROWING money, including interest + fees. This is what you PAY on loans and credit cards.</p><p class="card-trick">💡 APR = what BORROWING costs you. Higher APR = more expensive debt.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">C</span> ⭐ APY (Annual Percentage Yield)</div><div class="card-def"><p>The yearly return on your SAVINGS, including compound interest. This is what you EARN.</p><p class="card-trick">💡 APR = what you PAY. APY = what you EARN. Want high APY, low APR!</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">D</span> Balance</div><div class="card-def"><p>The total amount of money in your account at any given time.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">I</span> Cashier's Check</div><div class="card-def"><p>An official bank-guaranteed payment drawn from the BANK'S own funds, not your personal account. Very secure.</p><p class="card-trick">💡 More trustworthy than a personal check because the BANK guarantees it.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">K</span> ⭐ Certificate of Deposit (CD)</div><div class="card-def"><p>You LOCK money in the bank for a set time (6 months, 1 year, etc.) and earn a FIXED interest rate. Can't touch it until the term ends.</p><p class="card-trick">💡 Higher interest than savings, but your money is LOCKED. Early withdrawal = penalty.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">M</span> ⭐ Checking Account</div><div class="card-def"><p>Account for DAILY spending. Easy to put money in and take out. Debit card attached. Usually little/no interest.</p><p class="card-trick">💡 Checking = for spending. Savings = for growing.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">J</span> Collateral</div><div class="card-def"><p>Something valuable you pledge to a lender as SECURITY for a loan. If you don't pay, they take it.</p><p class="card-trick">💡 Your house is collateral for your mortgage. Don't pay → bank takes the house.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">O</span> ⭐ Credit Card</div><div class="card-def"><p>Lets you BORROW money from a bank to buy things. You pay it back later — with INTEREST if not paid in full.</p><p class="card-trick">💡 Credit = BORROWED money. Can spiral into debt if you only pay minimums.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">P</span> Credit Union</div><div class="card-def"><p>A nonprofit financial institution OWNED and controlled by its members. Like a bank, but member-owned.</p><p class="card-trick">💡 Bank = owned by shareholders for profit. Credit union = owned by YOU, the member.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">R</span> ⭐ Debit Card</div><div class="card-def"><p>Spends YOUR money directly from your checking account. Can't spend what you don't have (usually).</p><p class="card-trick">💡 Debit = YOUR money. Credit = BORROWED money. Big difference!</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">T</span> Deposit</div><div class="card-def"><p>Money placed INTO a bank account. Increases your balance. Creates an asset for you and a liability for the bank.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">Y</span> ⭐ FDIC</div><div class="card-def"><p>Federal Deposit Insurance Corporation — protects your bank deposits up to $250,000 if the bank fails.</p><p class="card-trick">💡 FDIC = your money is SAFE even if the bank crashes. Prevents bank runs. Up to $250K protected.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AE</span> ⭐ Interest</div><div class="card-def"><p>The cost of BORROWING money (what you pay on loans) OR the reward for SAVING money (what the bank pays you).</p><p class="card-trick">💡 Interest works both ways — you PAY it on debt, you EARN it on savings.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AF</span> ⭐ Interest Rate</div><div class="card-def"><p>The PERCENTAGE charged for borrowing (or paid for saving). 5% interest rate on a $1,000 loan = $50/year in interest.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AJ</span> Minimum Balance</div><div class="card-def"><p>The lowest amount you must keep in an account to avoid fees, earn interest, or get special benefits.</p><p class="card-trick">💡 Drop below the minimum → bank charges you a monthly fee.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AL</span> Overdraft</div><div class="card-def"><p>Bank covers a purchase when you DON'T have enough money → creates a NEGATIVE balance + fees.</p><p class="card-trick">💡 You have $20, spend $50. Bank pays the $50 but charges you a $35 overdraft fee. Now you owe $65.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AM</span> ⭐ Principal</div><div class="card-def"><p>The ORIGINAL amount of money borrowed, before any interest is added.</p><p class="card-trick">💡 Borrow $10,000. That $10,000 is the principal. Interest gets added ON TOP.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AQ</span> Savings Account</div><div class="card-def"><p>Account that EARNS interest. For holding money you don't need right now. Grows slowly but safely.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AY</span> Withdrawal</div><div class="card-def"><p>Taking money OUT of a bank account. Decreases your balance.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AZ</span> Wire Transfer</div><div class="card-def"><p>A secure electronic method for moving money directly from one bank account to another. Fast but usually has a fee.</p></div></div>
+
+<div class="compare">
+<div class="compare-box"><h4>💳 Debit Card</h4><p>YOUR money</p><p>From checking account</p><p>Can't overspend (usually)</p><p>No interest charges</p></div>
+<div class="compare-box right"><h4>💳 Credit Card</h4><p>BORROWED money</p><p>From the bank</p><p>CAN overspend</p><p>Interest if not paid in full</p></div>
+</div>
+
+<div class="compare">
+<div class="compare-box"><h4>📊 APR</h4><p>What you PAY</p><p>Cost of borrowing</p><p>Want this LOW</p></div>
+<div class="compare-box right"><h4>📈 APY</h4><p>What you EARN</p><p>Return on savings</p><p>Want this HIGH</p></div>
+</div>
+</div>
+
+<!-- TAXES -->
+<div class="section" id="taxes">
+<h2>🏛️ All the Tax Types</h2>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">A</span> ⭐ Ability to Pay Principle</div><div class="card-def"><p>People should pay taxes based on what they can AFFORD. Rich pay more because losing money hurts them less.</p><p class="card-trick">💡 Ability to pay = CAN you afford it? Rich can afford more → pay more.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">G</span> ⭐ Benefit Principle</div><div class="card-def"><p>You pay taxes based on BENEFITS you receive. Use gas → pay gas tax → builds roads you drive on.</p><p class="card-trick">💡 Benefit = you GET something. Gas tax → roads. Park fee → parks.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AP</span> ⭐ Progressive Tax</div><div class="card-def"><p>Tax rate INCREASES as income increases. This is what the US uses!</p><p class="card-trick">💡 Make more → higher bracket → higher % on extra income. Progressive = rate PROGRESSES upward.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AO</span> ⭐ Proportional Tax (Flat Tax)</div><div class="card-def"><p>SAME percentage for everyone regardless of income. 15% whether you make $30K or $300K.</p><p class="card-trick">💡 Flat = same for all. Progressive = increases with income. US = progressive. Flat tax = NOT what US uses.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">N</span> Corporate Income Tax</div><div class="card-def"><p>Tax on CORPORATE profits. Companies pay taxes too.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AD</span> Individual Income Tax</div><div class="card-def"><p>Tax on YOUR wages, salaries, and income. Paid to IRS (federal) and FTB (California).</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">Z</span> ⭐ FICA</div><div class="card-def"><p>Federal Insurance Contributions Act — funds Social Security + Medicare. EVERYONE pays this.</p><p class="card-trick">💡 FICA = Funding I Contribute Automatically. Social Security + Medicare.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AG</span> ⭐ IRS</div><div class="card-def"><p>Internal Revenue Service — the federal agency that COLLECTS your taxes. April 15 = filing deadline!</p><p class="card-trick">💡 IRS = federal tax collector. FTB = California tax collector.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AA</span> FTB (Franchise Tax Board)</div><div class="card-def"><p>California's version of the IRS. Collects California state income and corporate taxes.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AN</span> ⭐ Property Tax</div><div class="card-def"><p>Tax on property you own — usually houses and land. 2nd largest revenue source for local governments.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">V</span> Estate Tax</div><div class="card-def"><p>Tax on transferring property when someone DIES. No longer applies under current federal code, only in 5 states.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AC</span> Gift Tax</div><div class="card-def"><p>Tax on donating money/wealth, paid by the DONOR. Prevents people from giving away money to dodge estate tax.</p><p class="card-trick">💡 Gift tax stops people from saying "I'll just give it all away before I die!"</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AS</span> ⭐ Sales Tax</div><div class="card-def"><p>Tax added when you BUY something at a store. Not every state has it. Rates vary by city.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">U</span> Excise Tax</div><div class="card-def"><p>Tax on SPECIFIC items — telephone service, coal, legal betting. Not a general sales tax.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">AR</span> ⭐ Sin Tax</div><div class="card-def"><p>HIGH tax on "bad" products to discourage use and raise revenue — cigarettes, alcohol, gambling.</p><p class="card-trick">💡 Canada quadrupled cigarette tax → consumption dropped 1/3. Sin tax = tax on "sins."</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AX</span> User Fee</div><div class="card-def"><p>Fee for using a specific service — like paying to enter a national park. A type of benefit tax.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">Q/AU</span> ⭐ Customs Duty / Tariff</div><div class="card-def"><p>Tax on IMPORTED goods. The US taxes imports, NEVER exports. Makes foreign goods more expensive.</p><p class="card-trick">💡 Tariff = tax at the border on stuff coming IN to the country.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AT</span> Surcharge</div><div class="card-def"><p>An ADDITIONAL fee on top of existing charges — processing fees, airline fees, hotel fees, credit card fees.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AV</span> Tax Loophole</div><div class="card-def"><p>An exception or oversight in tax law that lets people legally avoid paying some taxes. Forces IRS to update laws yearly.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AW</span> Tax Return</div><div class="card-def"><p>The annual report you FILE with the government showing income earned and taxes owed.</p></div></div>
+
+<div class="compare">
+<div class="compare-box"><h4>📈 Progressive Tax</h4><p>Rate RISES with income</p><p>US system</p><p>Rich pay higher %</p></div>
+<div class="compare-box right"><h4>➡️ Flat/Proportional Tax</h4><p>SAME rate for everyone</p><p>Not the US system</p><p>Everyone pays same %</p></div>
+</div>
+
+<div class="compare">
+<div class="compare-box"><h4>🤲 Ability to Pay</h4><p>Pay based on what you CAN afford</p><p>Rich pay more</p></div>
+<div class="compare-box right"><h4>🎁 Benefit Principle</h4><p>Pay based on what you GET</p><p>Use gas → pay gas tax</p></div>
+</div>
+</div>
+
+<!-- MONEY & GOV -->
+<div class="section" id="money">
+<h2>💵 Money & Government</h2>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">L</span> Currency</div><div class="card-def"><p>A standardized system of money used in a country (US Dollar, Euro, Yen).</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AH</span> Legal Tender</div><div class="card-def"><p>Money the government says MUST be accepted for paying debts. US dollars are legal tender.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AK</span> Monetary Unit</div><div class="card-def"><p>The standard unit of currency used to measure value (the "dollar" is the US monetary unit).</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AI</span> Medium of Exchange</div><div class="card-def"><p>Something widely accepted for buying/selling — that's what money IS. Without it, you'd have to barter.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">X</span> ⭐ Federal Reserve System</div><div class="card-def"><p>The US CENTRAL BANK. Controls money supply, sets interest rates, keeps the financial system stable.</p><p class="card-trick">💡 The Fed = the bank FOR banks. They control how much money is in the economy.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">W</span> Entitlement</div><div class="card-def"><p>Government programs people are entitled to by law — Social Security, Medicare, Medicaid.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">F</span> Barter Economy</div><div class="card-def"><p>Trading goods directly WITHOUT money. "I'll give you 3 chickens for your cow."</p><p class="card-trick">💡 Before money existed, everyone bartered. Money solved the problem of "I have chickens but you don't want chickens."</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">E</span> ⭐ Balanced Budget</div><div class="card-def"><p>Revenue IN = Spending OUT. No deficit. The government spends exactly what it earns.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="let">H</span> ⭐ Budget Deficit</div><div class="card-def"><p>Government SPENDS MORE than it earns. The gap = the deficit.</p><p class="card-trick">💡 Earn $3,000, spend $4,000. That $1,000 gap = deficit.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">S</span> Deficit Spending</div><div class="card-def"><p>INTENTIONALLY spending more than you earn and borrowing to cover the difference.</p><p class="card-trick">💡 Budget deficit = the gap. Deficit spending = doing it ON PURPOSE.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="let">AB</span> Fiscal Year</div><div class="card-def"><p>A 12-month accounting period. Doesn't have to match the calendar year. US government: Oct 1 - Sep 30.</p></div></div>
+</div>
+
+<!-- KEY PAIRS -->
+<div class="section" id="pairs">
+<h2>🔄 Key Pairs to Memorize</h2>
+<p style="color:#9a9a9a;margin-bottom:15px;">These are the comparisons they LOVE to test:</p>
+
+<div class="compare"><div class="compare-box"><h4>💳 Debit Card</h4><p>YOUR money (checking)</p><p>Can't overspend</p><p>No interest</p></div><div class="compare-box right"><h4>💳 Credit Card</h4><p>BORROWED money</p><p>Can overspend</p><p>Interest charges</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>📊 APR</h4><p>What you PAY (loans)</p><p>Cost of borrowing</p><p>Want LOW</p></div><div class="compare-box right"><h4>📈 APY</h4><p>What you EARN (savings)</p><p>Return on deposits</p><p>Want HIGH</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>📈 Progressive Tax</h4><p>Rate RISES with income</p><p>What the US uses</p></div><div class="compare-box right"><h4>➡️ Proportional/Flat Tax</h4><p>SAME % for everyone</p><p>Not the US system</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🤲 Ability to Pay</h4><p>Pay by what you CAN afford</p><p>Rich pay more</p></div><div class="compare-box right"><h4>🎁 Benefit Principle</h4><p>Pay by what you GET</p><p>Gas tax → roads</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🏦 Checking Account</h4><p>For daily spending</p><p>Easy access</p><p>Little/no interest</p></div><div class="compare-box right"><h4>💰 Savings Account</h4><p>For growing money</p><p>Less access</p><p>Earns interest</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🏛️ IRS</h4><p>FEDERAL tax collector</p><p>Collects for US government</p><p>April 15 deadline</p></div><div class="compare-box right"><h4>🏛️ FTB</h4><p>CALIFORNIA tax collector</p><p>Collects state taxes</p><p>Franchise Tax Board</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>💀 Estate Tax</h4><p>When you DIE</p><p>Tax on transfer of property</p></div><div class="compare-box right"><h4>🎁 Gift Tax</h4><p>While you're ALIVE</p><p>Prevents dodging estate tax</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>✅ Balanced Budget</h4><p>Revenue = Spending</p><p>No gap</p></div><div class="compare-box right"><h4>❌ Budget Deficit</h4><p>Spending > Revenue</p><p>Government borrows</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🏦 Bank</h4><p>For-profit</p><p>Owned by shareholders</p></div><div class="compare-box right"><h4>🤝 Credit Union</h4><p>Non-profit</p><p>Owned by members</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🏷️ Sales Tax</h4><p>General tax on purchases</p><p>At the register</p></div><div class="compare-box right"><h4>🎯 Excise Tax</h4><p>Tax on SPECIFIC items</p><p>Telephone, coal, betting</p></div></div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+<h2>📝 Practice Quiz — Banking & Taxes</h2>
+<p style="color:#9a9a9a;margin-bottom:15px;">25 questions. Tap the right answer.</p>
+<div class="score-bar"><div class="score-num" id="scoreQ">0/25</div><div class="score-label">Score</div></div>
+<div id="quizArea"></div>
+</div>
+
+</div>
+<script>
+function showS(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');event.target.classList.add('active');window.scrollTo(0,0)}
+function toggleD(c){c.querySelector('.card-def').classList.toggle('show')}
+
+const qd=[
+{q:"APR measures the cost of ___, while APY measures the return on ___:",o:["Saving / borrowing","Borrowing / saving","Taxes / investing","Insurance / banking"],a:1},
+{q:"FDIC protects bank deposits up to:",o:["$100,000","$500,000","$250,000","$1,000,000"],a:2},
+{q:"A debit card uses:",o:["Borrowed money from the bank","Your own money from checking","A line of credit","Savings account funds"],a:1},
+{q:"The US uses which type of tax system?",o:["Flat/proportional","Regressive","Progressive","Sales-only"],a:2},
+{q:"FICA funds:",o:["Public schools","Social Security and Medicare","State disability","Road construction"],a:1},
+{q:"April 15 is the deadline for:",o:["Paying property tax","Filing your tax return with the IRS","Renewing insurance","Opening a savings account"],a:1},
+{q:"A sin tax targets:",o:["All income","Imports","Socially undesirable products like cigarettes","Corporate profits"],a:2},
+{q:"A tariff is a tax on:",o:["Exports","Imported goods","Corporate profits","Property"],a:1},
+{q:"The Federal Reserve is:",o:["A commercial bank","The US central banking system","A type of bond","An insurance company"],a:1},
+{q:"A budget deficit means:",o:["Revenue = spending","Spending exceeds revenue","Revenue exceeds spending","Taxes are eliminated"],a:1},
+{q:"Collateral is:",o:["Interest on a loan","Something pledged as security for a loan","A type of bank account","A tax deduction"],a:1},
+{q:"Principal is:",o:["The interest charged","The original amount borrowed","The monthly payment","The late fee"],a:1},
+{q:"A Certificate of Deposit (CD) offers:",o:["Instant access to your money","A fixed interest rate for a locked period","No interest at all","Daily trading"],a:1},
+{q:"An overdraft happens when:",o:["You deposit too much","You spend more than your balance","You earn interest","You close your account"],a:1},
+{q:"The Benefit Principle says you should pay taxes based on:",o:["Your income level","Benefits you receive","Your age","Your job type"],a:1},
+{q:"The Ability to Pay Principle says:",o:["Everyone pays the same amount","Taxes should be based on ability to afford them","Only workers pay taxes","Tax is voluntary"],a:1},
+{q:"A progressive tax means:",o:["Same rate for everyone","Rate decreases as income rises","Rate increases as income rises","No tax at all"],a:2},
+{q:"FTB stands for:",o:["Federal Tax Bureau","Franchise Tax Board","Financial Trading Board","Fiscal Tax Branch"],a:1},
+{q:"An excise tax differs from sales tax because it taxes:",o:["All purchases","Only specific items","Only income","Only property"],a:1},
+{q:"Gift tax prevents people from:",o:["Buying gifts","Giving away money to dodge estate tax","Donating to charity","Trading stocks"],a:1},
+{q:"A wire transfer is:",o:["Mailing a check","An electronic bank-to-bank money transfer","A type of loan","An ATM withdrawal"],a:1},
+{q:"Property tax is the ___ largest revenue source for local governments:",o:["1st","2nd","3rd","4th"],a:1},
+{q:"Legal tender means:",o:["Money that's worth a lot","Money the government says must be accepted","Gold and silver only","Digital currency"],a:1},
+{q:"A credit union differs from a bank because it's:",o:["For-profit","Government-owned","Nonprofit, owned by members","Only for businesses"],a:2},
+{q:"Deficit spending is:",o:["Accidentally overspending","Intentionally spending more than revenue and borrowing the difference","Saving money","Cutting taxes"],a:1}
+];
+
+let sc=0;const ar=document.getElementById('quizArea');
+qd.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz-q';d.innerHTML='<p>'+(i+1)+'. '+q.q+'</p>'+q.o.map((o,j)=>'<button class="quiz-opt" onclick="ck(this,'+j+','+q.a+')">'+o+'</button>').join('');ar.appendChild(d)});
+function ck(b,s,c){const p=b.parentElement;if(p.dataset.d)return;p.dataset.d='1';const bs=p.querySelectorAll('.quiz-opt');if(s===c){b.classList.add('correct');sc++}else{b.classList.add('wrong');bs[c].classList.add('reveal')}bs.forEach(x=>x.style.pointerEvents='none');document.getElementById('scoreQ').textContent=sc+'/25'}
+</script>
+</body>
+</html>
