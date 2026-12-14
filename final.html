@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meredith's Final Exam Study Guide</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lexend',sans-serif;background:#1a1a2e;color:#e8e6e3;line-height:1.8;font-size:18px}
+.container{max-width:700px;margin:0 auto;padding:20px}
+h1{font-size:1.8rem;text-align:center;color:#f0c040;margin:30px 0 5px}
+h2{font-size:1.4rem;color:#f0c040;margin:35px 0 15px;padding-bottom:8px;border-bottom:2px solid #2a2a45}
+h3{font-size:1.1rem;color:#4ecdc4;margin:20px 0 10px}
+.subtitle{text-align:center;color:#9a9a9a;font-size:.95rem;margin-bottom:30px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:25px;position:sticky;top:0;background:#1a1a2e;padding:12px 0;z-index:10}
+.tab{padding:8px 14px;border-radius:8px;border:1px solid #2a2a45;background:#12121f;color:#9a9a9a;cursor:pointer;font-family:'Lexend',sans-serif;font-size:.8rem;font-weight:500;transition:all .2s}
+.tab:hover,.tab.active{background:#f0c040;color:#1a1a2e;border-color:#f0c040}
+.section{display:none}.section.active{display:block}
+.card{background:#12121f;border:1px solid #2a2a45;border-radius:12px;padding:18px;margin:12px 0;cursor:pointer;transition:all .2s}
+.card:hover{border-color:#f0c040}
+.card.star{border-left:4px solid #f0c040}
+.card-term{font-weight:600;font-size:1.05rem;color:#fff;display:flex;align-items:center;gap:8px}
+.card-term .num{color:#f0c040;font-size:.8rem}
+.card-def{margin-top:12px;padding-top:12px;border-top:1px solid #2a2a45;display:none}
+.card-def.show{display:block}
+.card-trick{color:#4ecdc4;font-size:.9rem;font-style:italic;margin-top:6px}
+.example{background:#0d1b2a;border-left:3px solid #4ecdc4;padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:.95rem}
+.example strong{color:#4ecdc4}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.compare-box{background:#12121f;border-radius:12px;padding:16px;border-top:3px solid #f0c040}
+.compare-box h4{color:#f0c040;margin-bottom:8px;font-size:1rem}
+.compare-box.right{border-top-color:#4ecdc4}
+.compare-box.right h4{color:#4ecdc4}
+.quiz-q{background:#12121f;border:1px solid #2a2a45;border-radius:12px;padding:18px;margin:12px 0}
+.quiz-q p{font-weight:500;margin-bottom:10px}
+.quiz-opt{display:block;padding:10px 14px;margin:5px 0;border-radius:8px;border:1px solid #2a2a45;background:#1a1a2e;cursor:pointer;transition:all .2s;font-family:'Lexend',sans-serif;font-size:.95rem;color:#e8e6e3;width:100%;text-align:left}
+.quiz-opt:hover{border-color:#f0c040}
+.quiz-opt.correct{background:#1a4a2e;border-color:#4ecdc4;color:#4ecdc4}
+.quiz-opt.wrong{background:#4a1a1a;border-color:#ff4444;color:#ff6666}
+.quiz-opt.reveal{background:#1a4a2e;border-color:#4ecdc4}
+.score-bar{background:#12121f;border-radius:12px;padding:18px;margin:18px 0;text-align:center}
+.score-num{font-size:2.2rem;font-weight:700;color:#f0c040}
+.score-label{color:#9a9a9a;font-size:.85rem}
+@media(max-width:600px){body{font-size:16px}.compare{grid-template-columns:1fr}.tabs{gap:4px}.tab{padding:6px 10px;font-size:.75rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>📊 Final Exam Study Guide</h1>
+<p class="subtitle">Meredith's Complete Review<br>Tap any card to reveal the answer</p>
+
+<div class="tabs">
+<div class="tab active" onclick="showS('invest')">📈 Investments</div>
+<div class="tab" onclick="showS('market')">📉 Markets</div>
+<div class="tab" onclick="showS('analysis')">🔍 Analysis</div>
+<div class="tab" onclick="showS('trading')">⚡ Trading</div>
+<div class="tab" onclick="showS('taxes')">🏛️ Taxes</div>
+<div class="tab" onclick="showS('banking')">🏦 Banking</div>
+<div class="tab" onclick="showS('money')">💵 Money/Gov</div>
+<div class="tab" onclick="showS('review')">🔄 Review</div>
+<div class="tab" onclick="showS('quiz')">📝 Quiz</div>
+</div>
+
+<!-- INVESTMENTS -->
+<div class="section active" id="invest">
+<h2>📈 Investment Basics & Types</h2>
+
+<h3>Core Concepts</h3>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#1</span> ⭐ Asset</div><div class="card-def"><p>Anything of value you own that provides future financial benefit (stocks, bonds, real estate).</p><p class="card-trick">💡 Asset = something that ADDS to your wealth</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#2</span> ⭐ Asset Allocation</div><div class="card-def"><p>Dividing your money among different types of investments (stocks, bonds, cash) to balance risk and reward.</p><p class="card-trick">💡 Allocation = how you SPLIT UP your money pie</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#3</span> ⭐ Diversification</div><div class="card-def"><p>Spreading money across various investments to lower risk. Don't put all eggs in one basket.</p><p class="card-trick">💡 Diverse = different. Don't bet everything on ONE thing.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#4</span> Portfolio</div><div class="card-def"><p>Your collection of ALL investments — stocks, bonds, everything you own.</p><p class="card-trick">💡 Like a folder holding all your financial stuff</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#5</span> ⭐ Risk Tolerance</div><div class="card-def"><p>How much market ups and downs you can handle before wanting to sell.</p><p class="card-trick">💡 Can you watch your money drop 20% and NOT panic-sell?</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#6</span> Time Horizon</div><div class="card-def"><p>How long you plan to keep money invested before needing it.</p><p class="card-trick">💡 Retiring in 40 years? Long horizon. Buying a car next year? Short horizon.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#7</span> ⭐ Compounding</div><div class="card-def"><p>Earning returns on BOTH your original money AND the past returns you already made. Money making money on money.</p><p class="card-trick">💡 $100 earns $10. Next year $110 earns $11. Then $121 earns $12.10. It SNOWBALLS.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#8</span> ⭐ Inflation</div><div class="card-def"><p>Prices going up over time, making your money worth LESS.</p><p class="card-trick">💡 A $5 coffee today was $3 ten years ago. Same coffee, more dollars. That's inflation.</p></div></div>
+
+<h3>Types of Investments</h3>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#9</span> ⭐ Stock (Equity)</div><div class="card-def"><p>A tiny piece of OWNERSHIP in a company.</p><p class="card-trick">💡 Stock = you OWN a slice of the company. If it grows, your slice is worth more.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#10</span> ⭐ Bond (Debt)</div><div class="card-def"><p>An I.O.U. — you LEND money to a government or company. They pay you interest + return your money later.</p><p class="card-trick">💡 Stock = owner. Bond = lender. You LEND them money, they pay you back with interest.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#11</span> ⭐ Mutual Fund</div><div class="card-def"><p>Pool of money from many people used to buy a big basket of stocks/bonds, managed by a professional.</p><p class="card-trick">💡 Everyone throws money in a pot, a pro picks the investments for the whole group.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#12</span> ⭐ ETF (Exchange-Traded Fund)</div><div class="card-def"><p>Like a mutual fund BUT it trades on the stock exchange all day like a regular stock.</p><p class="card-trick">💡 Mutual fund = buy/sell once a day. ETF = buy/sell anytime during market hours.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#13</span> ⭐ Index Fund</div><div class="card-def"><p>A fund that just TRACKS a market index (like the S&P 500). No human picking stocks — it just follows the index.</p><p class="card-trick">💡 Instead of trying to beat the market, you just match it. Low fees, simple.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#14</span> Commodities</div><div class="card-def"><p>Physical raw materials — gold, oil, corn, coffee. Bought and sold as investments.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#15</span> REIT</div><div class="card-def"><p>Real Estate Investment Trust — a company that owns real estate. You invest in property without buying a building.</p><p class="card-trick">💡 Own real estate through the stock market. No tenants, no plumbing calls.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#16</span> Blue-Chip Stocks</div><div class="card-def"><p>Shares in LARGE, FAMOUS, STABLE companies (Apple, Microsoft, Coca-Cola).</p><p class="card-trick">💡 Blue chips in poker are the most valuable. Blue-chip stocks = the big reliable companies.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#17</span> Growth Stocks</div><div class="card-def"><p>Fast-growing companies expected to grow much faster than average. Higher risk, higher potential reward.</p><p class="card-trick">💡 Growth = betting on the FUTURE. These companies reinvest profits to grow bigger.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#18</span> Value Stocks</div><div class="card-def"><p>Companies trading for LESS than they're actually worth. Like finding a $100 item on sale for $60.</p><p class="card-trick">💡 Value = on sale. The company is worth more than its current stock price.</p></div></div>
+
+<div class="example"><strong>Stock vs Bond — The Key Difference:</strong><br>• Stock = you're an OWNER. You share in profits AND losses.<br>• Bond = you're a LENDER. You get paid back with interest, win or lose.<br>• Stocks = higher risk, higher potential reward<br>• Bonds = lower risk, steady predictable returns</div>
+
+</div>
+
+<!-- MARKETS -->
+<div class="section" id="market">
+<h2>📉 Market Movements & Terms</h2>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#19</span> ⭐ Bull Market</div><div class="card-def"><p>Market is UP! Prices rising 20%+ — optimism, confidence, buying.</p><p class="card-trick">💡 A bull CHARGES UP with its horns. Bull = UP 🐂📈</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#20</span> ⭐ Bear Market</div><div class="card-def"><p>Market is DOWN! Prices falling 20%+ — fear, selling, pessimism.</p><p class="card-trick">💡 A bear SWIPES DOWN with its paws. Bear = DOWN 🐻📉</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#21</span> Correction</div><div class="card-def"><p>A drop of 10%+ in prices. Less severe than a bear market.</p><p class="card-trick">💡 10% drop = correction. 20% drop = bear market. Correction is the warning shot.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#22</span> ⭐ Volatility</div><div class="card-def"><p>How much and how fast prices bounce up and down.</p><p class="card-trick">💡 Calm ocean = low volatility. Stormy ocean = high volatility. Same water, different ride.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#23</span> Liquidity</div><div class="card-def"><p>How quickly you can turn an investment into CASH without losing value.</p><p class="card-trick">💡 Cash = most liquid. House = least liquid (takes months to sell). Stocks = pretty liquid.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#24</span> ⭐ Dividend</div><div class="card-def"><p>A company sharing its profits with shareholders. Like getting a paycheck for owning stock.</p><p class="card-trick">💡 Company makes money → sends YOU a check. That's a dividend.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#25</span> Dividend Yield</div><div class="card-def"><p>How much a company pays in dividends relative to its stock price. Higher yield = bigger payout.</p><p class="card-trick">💡 $2 dividend on a $100 stock = 2% yield. $2 on a $50 stock = 4% yield.</p></div></div>
+
+<div class="compare">
+<div class="compare-box"><h4>🐂 Bull Market</h4><p>Prices going UP 20%+</p><p>Optimism & buying</p><p>Bull charges UPWARD</p></div>
+<div class="compare-box right"><h4>🐻 Bear Market</h4><p>Prices going DOWN 20%+</p><p>Fear & selling</p><p>Bear swipes DOWNWARD</p></div>
+</div>
+</div>
+
+<!-- ANALYSIS -->
+<div class="section" id="analysis">
+<h2>🔍 Analysis & Metrics</h2>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#26</span> ⭐ Market Cap</div><div class="card-def"><p>Total value of a company = share price × total shares. How BIG a company is.</p><p class="card-trick">💡 Apple at $200/share × 15 billion shares = $3 trillion market cap. That's how you measure company size.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#27</span> ⭐ P/E Ratio</div><div class="card-def"><p>Price ÷ Earnings. Is the stock expensive or cheap? High P/E = pricey. Low P/E = bargain (maybe).</p><p class="card-trick">💡 P/E of 10 = you pay $10 for every $1 of earnings. P/E of 50 = you pay $50 for every $1.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#28</span> EPS (Earnings Per Share)</div><div class="card-def"><p>Company's profit ÷ number of shares. How profitable the company is PER share you own.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#29</span> Alpha</div><div class="card-def"><p>How much BETTER (or worse) an investment did compared to the market. Positive alpha = beat the market.</p><p class="card-trick">💡 Alpha = the EXTRA return. Market returned 10%, your fund returned 12%? Alpha = +2%.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#30</span> Beta</div><div class="card-def"><p>How VOLATILE a stock is compared to the market. Beta of 1 = moves with market. Beta of 2 = twice as volatile.</p><p class="card-trick">💡 Beta 1 = normal ride. Beta 2 = roller coaster. Beta 0.5 = kiddie ride.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#31</span> Benchmark</div><div class="card-def"><p>A standard (like the S&P 500) used to measure your performance. "Did I beat the benchmark?"</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#32</span> ⭐ Expense Ratio</div><div class="card-def"><p>The annual FEE a fund charges you. 0.1% = cheap (index fund). 1.5% = expensive (active fund).</p><p class="card-trick">💡 Lower expense ratio = more of YOUR money stays invested. Fees eat returns.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#33</span> Intrinsic Value</div><div class="card-def"><p>What a company is ACTUALLY worth, separate from its stock price. The true underlying value.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#34</span> Balance Sheet</div><div class="card-def"><p>A financial snapshot: what a company OWNS (assets), what it OWES (debts), and what's left (equity).</p><p class="card-trick">💡 Assets - Debts = Equity. That's the whole balance sheet.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#35</span> EBITDA</div><div class="card-def"><p>Earnings Before Interest, Taxes, Depreciation, and Amortization. A clean look at operating profit.</p><p class="card-trick">💡 Strips away accounting noise to show: "How much does this business actually make?"</p></div></div>
+</div>
+
+<!-- TRADING -->
+<div class="section" id="trading">
+<h2>⚡ Trading Strategies</h2>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#36</span> Day Trading</div><div class="card-def"><p>Buying and selling within the SAME DAY. Quick profits (or quick losses). Very risky.</p><p class="card-trick">💡 Buy at 10 AM, sell at 2 PM. That's day trading. Most people lose money doing this.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#37</span> ⭐ Dollar-Cost Averaging</div><div class="card-def"><p>Investing a FIXED amount at REGULAR intervals no matter what the market does.</p><p class="card-trick">💡 $200 every month. Market up? You buy less shares. Market down? You buy more. It averages out.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#38</span> ⭐ Limit Order</div><div class="card-def"><p>Buy/sell ONLY at a specific price or better. You set the price.</p><p class="card-trick">💡 "Only buy Apple if it drops to $180." You set a LIMIT on the price.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#39</span> ⭐ Market Order</div><div class="card-def"><p>Buy/sell RIGHT NOW at whatever the current price is. Fast but no price control.</p><p class="card-trick">💡 Limit = you pick the price. Market = you pick the speed. Limit is patient, Market is impatient.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#40</span> ⭐ Margin</div><div class="card-def"><p>Borrowing money from your broker to buy MORE investments than you can afford. Amplifies gains AND losses.</p><p class="card-trick">💡 You have $1,000. You borrow $1,000. Now you invest $2,000. If it goes up 10%, you make $200 instead of $100. If it goes DOWN 10%, you lose $200.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#41</span> Leverage</div><div class="card-def"><p>Using borrowed money to multiply potential gains (and losses). Margin is a type of leverage.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#42</span> ⭐ Short Selling</div><div class="card-def"><p>Borrow a stock → sell it now → hope price drops → buy it back cheaper → return it → keep the difference.</p><p class="card-trick">💡 You're betting the stock goes DOWN. Normal investing = buy low, sell high. Short selling = sell high, buy low.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#43</span> Options</div><div class="card-def"><p>Contracts giving you the RIGHT (not obligation) to buy or sell at a set price before a certain date.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#44</span> ⭐ Active Management</div><div class="card-def"><p>Hiring a human pro to pick stocks and try to BEAT the market. Higher fees.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#45</span> ⭐ Passive Management</div><div class="card-def"><p>Just tracking an index. No human picking stocks. Lower fees.</p><p class="card-trick">💡 Active = human tries to beat the market (usually fails). Passive = just match the market (lower fees, often wins long-term).</p></div></div>
+
+<div class="compare">
+<div class="compare-box"><h4>🎯 Active Management</h4><p>Human picks stocks</p><p>Tries to BEAT the market</p><p>Higher fees (1-2%)</p><p>Usually underperforms</p></div>
+<div class="compare-box right"><h4>📊 Passive Management</h4><p>Follows an index</p><p>MATCHES the market</p><p>Low fees (0.03-0.2%)</p><p>Usually wins long-term</p></div>
+</div>
+
+<h3>Taxes & Accounts</h3>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#46</span> ⭐ Capital Gain</div><div class="card-def"><p>PROFIT from selling an investment for MORE than you paid.</p><p class="card-trick">💡 Bought at $50, sold at $80. Capital gain = $30. You pay taxes on that $30.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term"><span class="num">#47</span> Capital Loss</div><div class="card-def"><p>LOSS from selling for LESS than you paid. The opposite of capital gain.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#48</span> ⭐ 401(k)</div><div class="card-def"><p>Employer-sponsored retirement account with tax advantages. Your employer might match your contributions.</p><p class="card-trick">💡 401k = retirement savings through your JOB. Tax-advantaged. Employer match = free money.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#49</span> ⭐ IRA</div><div class="card-def"><p>Individual Retirement Account. Personal tax-advantaged retirement savings. YOU set it up, not your employer.</p><p class="card-trick">💡 401k = through your employer. IRA = you do it yourself.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term"><span class="num">#50</span> ⭐ Fiduciary</div><div class="card-def"><p>A financial advisor LEGALLY REQUIRED to put YOUR interests first. Not all advisors are fiduciaries.</p><p class="card-trick">💡 Fiduciary = works for YOU by law. Non-fiduciary = might recommend what pays THEM the most commission.</p></div></div>
+</div>
+
+<!-- TAXES -->
+<div class="section" id="taxes">
+<h2>🏛️ Taxes Deep Dive</h2>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Progressive Tax</div><div class="card-def"><p>Tax rate INCREASES as income increases. Rich pay a higher PERCENTAGE.</p><p class="card-trick">💡 This is what the US uses! Make more → higher tax bracket → higher % on that extra income.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Proportional Tax (Flat Tax)</div><div class="card-def"><p>SAME percentage for everyone regardless of income. 15% for everyone whether you make $30K or $300K.</p><p class="card-trick">💡 Flat = same % for all. Progressive = higher % as you earn more.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Ability to Pay Principle</div><div class="card-def"><p>People should pay taxes based on how much they can AFFORD. Rich pay more because losing $1,000 hurts them less.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Benefit Principle</div><div class="card-def"><p>You should pay taxes based on the BENEFITS you receive. Use gas → pay gas tax → that builds roads you drive on.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Individual Income Tax</div><div class="card-def"><p>Tax on wages, salaries, and income. Paid to the IRS (federal) and FTB (California state).</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Corporate Income Tax</div><div class="card-def"><p>Tax on corporate PROFITS. Companies pay taxes too.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ IRS</div><div class="card-def"><p>Internal Revenue Service — the federal agency that COLLECTS your taxes. April 15 = deadline!</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">FTB (Franchise Tax Board)</div><div class="card-def"><p>California's version of the IRS. Collects California state income taxes.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Tax Return</div><div class="card-def"><p>The annual report you FILE with the government showing income earned and taxes owed.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Tax Loophole</div><div class="card-def"><p>An exception or oversight in tax law that lets people legally avoid paying some taxes.</p><p class="card-trick">💡 Forces IRS to change tax laws every year to close the loopholes.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Property Tax</div><div class="card-def"><p>Tax on property you own — usually houses and land. 2nd largest revenue source for local governments.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Estate Tax</div><div class="card-def"><p>Tax on transferring property when someone DIES.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Gift Tax</div><div class="card-def"><p>Tax on donating money/wealth, paid by the DONOR. Prevents people from giving away money to dodge estate tax.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Sales Tax</div><div class="card-def"><p>Tax added when you BUY something. Not every state has it. City rates vary.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Excise Tax</div><div class="card-def"><p>Tax on specific items — telephone service, coal, legal betting.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Sin Tax</div><div class="card-def"><p>HIGH tax on "bad" products to discourage use and raise revenue — cigarettes, alcohol, gambling.</p><p class="card-trick">💡 Canada quadrupled cigarette tax → consumption dropped 1/3. It works!</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">User Fee</div><div class="card-def"><p>Fee for using a specific service — like paying to enter a national park.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Customs Duty / Tariff</div><div class="card-def"><p>Tax on IMPORTED goods. The US taxes imports, NEVER exports.</p><p class="card-trick">💡 Tariff = tax at the border on stuff coming IN. Makes foreign goods more expensive.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Surcharge</div><div class="card-def"><p>An additional tax or fee on top of existing charges — processing fees, airline fees, hotel fees.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">FICA</div><div class="card-def"><p>Federal Insurance Contributions Act — funds Social Security and Medicare. Everyone pays.</p></div></div>
+</div>
+
+<!-- BANKING -->
+<div class="section" id="banking">
+<h2>🏦 Banking</h2>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ FDIC</div><div class="card-def"><p>Federal Deposit Insurance Corporation — protects your bank deposits up to $250,000 if the bank fails.</p><p class="card-trick">💡 FDIC = your money is SAFE even if the bank goes under. Prevents bank runs.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ APR (Annual Percentage Rate)</div><div class="card-def"><p>Total yearly cost of BORROWING money, including interest + fees. This is what you PAY on loans/credit cards.</p><p class="card-trick">💡 APR = what BORROWING costs you. Higher APR = more expensive loan.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ APY (Annual Percentage Yield)</div><div class="card-def"><p>Total yearly return on SAVINGS, including compound interest. This is what you EARN.</p><p class="card-trick">💡 APR = what you PAY (borrowing). APY = what you EARN (saving). APR bad, APY good.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Savings Account</div><div class="card-def"><p>Account that earns interest. For holding money you don't need right now.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Checking Account</div><div class="card-def"><p>Account for daily spending. Easy to put money in and take money out. Usually no/low interest.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Debit Card vs Credit Card</div><div class="card-def"><p>Debit = spends YOUR money directly from checking. Credit = BORROWS money you pay back later.</p><p class="card-trick">💡 Debit = YOUR money. Credit = BORROWED money. Debit can't go negative (usually). Credit can spiral into debt.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Overdraft</div><div class="card-def"><p>Bank covers a purchase when you don't have enough money, creating a NEGATIVE balance + fees.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">CD (Certificate of Deposit)</div><div class="card-def"><p>You lock money in the bank for a set time (6 months, 1 year, etc.) and earn a FIXED interest rate. Can't touch it until the term ends.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Collateral</div><div class="card-def"><p>Something valuable you pledge to a lender as SECURITY for a loan. If you don't pay, they take it.</p><p class="card-trick">💡 Your house is collateral for your mortgage. Don't pay → bank takes the house.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Principal (Loans)</div><div class="card-def"><p>The ORIGINAL amount of money borrowed, before any interest is added.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Interest / Interest Rate</div><div class="card-def"><p>The COST of borrowing money (or the REWARD for saving). The rate is the percentage charged.</p></div></div>
+
+<div class="compare">
+<div class="compare-box"><h4>💳 Debit Card</h4><p>Spends YOUR money</p><p>From checking account</p><p>Can't spend what you don't have</p><p>No interest charges</p></div>
+<div class="compare-box right"><h4>💳 Credit Card</h4><p>BORROWS money</p><p>From the bank/lender</p><p>Can spend beyond your means</p><p>Interest charges if not paid in full</p></div>
+</div>
+</div>
+
+<!-- MONEY/GOV -->
+<div class="section" id="money">
+<h2>💵 Money & Government</h2>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Currency</div><div class="card-def"><p>A standardized system of money used in a specific country (USD, Euro, Yen).</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Legal Tender</div><div class="card-def"><p>Money the government says MUST be accepted for paying debts.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Medium of Exchange</div><div class="card-def"><p>Something widely accepted for buying/selling — that's what money IS.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Federal Reserve</div><div class="card-def"><p>The US central bank. Controls money supply, interest rates, and keeps the financial system stable.</p><p class="card-trick">💡 The Fed = the bank for banks. They set the rules for money in America.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Barter Economy</div><div class="card-def"><p>Trading goods directly without money. "I'll give you 3 chickens for your cow."</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Balanced Budget</div><div class="card-def"><p>Revenue (money in) = Spending (money out). No deficit.</p></div></div>
+
+<div class="card star" onclick="toggleD(this)"><div class="card-term">⭐ Budget Deficit</div><div class="card-def"><p>Government SPENDS MORE than it earns in a year. The gap = the deficit.</p><p class="card-trick">💡 You earn $3,000/month but spend $4,000. That $1,000 gap is your deficit.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Deficit Spending</div><div class="card-def"><p>INTENTIONALLY spending more than you earn and borrowing to cover the difference.</p></div></div>
+
+<div class="card" onclick="toggleD(this)"><div class="card-term">Fiscal Year</div><div class="card-def"><p>A 12-month accounting period. Doesn't have to match the calendar year (Oct 1 - Sep 30 for the US government).</p></div></div>
+</div>
+
+<!-- REVIEW -->
+<div class="section" id="review">
+<h2>🔄 Key Comparisons to Memorize</h2>
+<p style="color:#9a9a9a;margin-bottom:15px;">These are the pairs they LOVE to test:</p>
+
+<div class="compare"><div class="compare-box"><h4>📈 Stock</h4><p>You're an OWNER</p><p>Share in profits + losses</p><p>Higher risk, higher reward</p></div><div class="compare-box right"><h4>📄 Bond</h4><p>You're a LENDER</p><p>Get interest + money back</p><p>Lower risk, steady return</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🐂 Bull Market</h4><p>Prices UP 20%+</p><p>Optimism, buying</p></div><div class="compare-box right"><h4>🐻 Bear Market</h4><p>Prices DOWN 20%+</p><p>Fear, selling</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>💵 Gross Income</h4><p>BEFORE deductions</p><p>The big ugly number</p></div><div class="compare-box right"><h4>💰 Net Income</h4><p>AFTER deductions</p><p>What hits your bank</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>📋 W-4</h4><p>YOU fill out at NEW JOB</p><p>4 = FOR employer</p></div><div class="compare-box right"><h4>📋 W-2</h4><p>EMPLOYER sends at TAX TIME</p><p>2 = TO you</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>💵 Copay</h4><p>FLAT dollar amount</p><p>$25 every visit</p></div><div class="compare-box right"><h4>📊 Coinsurance</h4><p>PERCENTAGE split</p><p>80/20 of the bill</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🎯 Active Management</h4><p>Human picks stocks</p><p>Tries to BEAT market</p><p>Higher fees</p></div><div class="compare-box right"><h4>📊 Passive Management</h4><p>Tracks an index</p><p>MATCHES market</p><p>Lower fees</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>📈 Progressive Tax</h4><p>Rate RISES with income</p><p>US system</p></div><div class="compare-box right"><h4>➡️ Flat Tax</h4><p>SAME rate for everyone</p><p>Proportional</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>💳 Debit Card</h4><p>YOUR money (checking)</p><p>No borrowing</p></div><div class="compare-box right"><h4>💳 Credit Card</h4><p>BORROWED money</p><p>Pay back + interest</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>📊 APR</h4><p>What you PAY (borrowing)</p><p>Cost of a loan</p></div><div class="compare-box right"><h4>📈 APY</h4><p>What you EARN (saving)</p><p>Return on savings</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>🏢 401(k)</h4><p>Through your EMPLOYER</p><p>Employer may match</p></div><div class="compare-box right"><h4>🏦 IRA</h4><p>YOU set it up yourself</p><p>Individual account</p></div></div>
+
+<div class="compare"><div class="compare-box"><h4>⬆️ Limit Order</h4><p>YOU set the price</p><p>Patient, controlled</p></div><div class="compare-box right"><h4>⚡ Market Order</h4><p>Buy/sell NOW at current price</p><p>Fast, no price control</p></div></div>
+</div>
+
+<!-- QUIZ -->
+<div class="section" id="quiz">
+<h2>📝 Final Exam Practice Quiz</h2>
+<p style="color:#9a9a9a;margin-bottom:15px;">25 questions covering ALL sections. Tap the right answer.</p>
+<div class="score-bar"><div class="score-num" id="scoreQ">0/25</div><div class="score-label">Score</div></div>
+<div id="quizArea"></div>
+</div>
+
+</div>
+<script>
+function showS(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');event.target.classList.add('active');window.scrollTo(0,0)}
+function toggleD(c){c.querySelector('.card-def').classList.toggle('show')}
+
+const qd=[
+{q:"Spreading money across different investments to reduce risk is:",o:["Asset allocation","Diversification","Compounding","Volatility"],a:1},
+{q:"Earning returns on your returns (money making money on money) is:",o:["Inflation","Diversification","Compounding","Dividends"],a:2},
+{q:"A stock represents:",o:["A loan to a company","Ownership in a company","A government bond","An insurance policy"],a:1},
+{q:"A bond is basically:",o:["Ownership in a company","A type of stock","An I.O.U. — you lend money and get interest","A mutual fund"],a:2},
+{q:"An ETF differs from a mutual fund because it:",o:["Has higher fees","Trades on an exchange all day like a stock","Only holds bonds","Is managed by the government"],a:1},
+{q:"An index fund:",o:["Tries to beat the market","Tracks a market index like the S&P 500","Only invests in bonds","Charges high fees"],a:1},
+{q:"In a bull market, prices are:",o:["Falling 20%+","Staying flat","Rising 20%+","Dropping 10%"],a:2},
+{q:"Volatility measures:",o:["Company profits","How fast prices bounce up and down","Tax rates","Interest rates"],a:1},
+{q:"A company sharing its profits with shareholders is a:",o:["Capital gain","Margin call","Dividend","Bond payment"],a:2},
+{q:"P/E Ratio compares:",o:["Profit to employees","Price to earnings per share","Portfolio to equity","Principal to expenses"],a:1},
+{q:"Dollar-cost averaging means:",o:["Buying when prices are low","Investing a fixed amount at regular intervals","Day trading with small amounts","Averaging your capital gains"],a:1},
+{q:"A limit order:",o:["Buys immediately at any price","Buys/sells only at a specific price or better","Limits how many shares you can buy","Is the same as a market order"],a:1},
+{q:"Short selling is betting that a stock will:",o:["Go up","Stay the same","Go down","Split"],a:2},
+{q:"A 401(k) is:",o:["A personal retirement account","An employer-sponsored retirement account","A type of bond","A tax form"],a:1},
+{q:"A fiduciary is legally required to:",o:["Maximize their own commission","Put your interests first","Only sell index funds","Work for the government"],a:1},
+{q:"The US uses which type of tax system?",o:["Flat/proportional","Regressive","Progressive","Sales-only"],a:2},
+{q:"A sin tax targets:",o:["All income equally","Socially undesirable products like cigarettes","Imported goods","Corporate profits"],a:1},
+{q:"A tariff is a tax on:",o:["Exports","Imported goods","Corporate income","Property"],a:1},
+{q:"FDIC protects your:",o:["Stock investments","Bank deposits up to $250,000","Retirement accounts","Insurance policies"],a:1},
+{q:"APR is what you PAY (borrowing). APY is what you:",o:["Pay in taxes","Earn on savings","Owe in fees","Lose to inflation"],a:1},
+{q:"The Federal Reserve is:",o:["A commercial bank","The US central banking system","A type of bond","An insurance company"],a:1},
+{q:"A budget deficit means:",o:["Revenue equals spending","Spending exceeds revenue","Revenue exceeds spending","Taxes are too low"],a:1},
+{q:"Capital gain is:",o:["Losing money on a sale","Your original investment amount","Profit from selling an investment for more than you paid","Interest earned on savings"],a:2},
+{q:"Expense ratio is important because:",o:["Higher fees = more money for you","Lower fees = more of your money stays invested","It measures risk","It shows dividends"],a:1},
+{q:"Passive management usually beats active management because:",o:["Humans are smarter","Lower fees and most managers can't consistently beat the index","It's more exciting","It involves more risk"],a:1}
+];
+
+let sc=0;const ar=document.getElementById('quizArea');
+qd.forEach((q,i)=>{const d=document.createElement('div');d.className='quiz-q';d.innerHTML='<p>'+(i+1)+'. '+q.q+'</p>'+q.o.map((o,j)=>'<button class="quiz-opt" onclick="ck(this,'+j+','+q.a+')">'+o+'</button>').join('');ar.appendChild(d)});
+function ck(b,s,c){const p=b.parentElement;if(p.dataset.d)return;p.dataset.d='1';const bs=p.querySelectorAll('.quiz-opt');if(s===c){b.classList.add('correct');sc++}else{b.classList.add('wrong');bs[c].classList.add('reveal')}bs.forEach(x=>x.style.pointerEvents='none');document.getElementById('scoreQ').textContent=sc+'/25'}
+</script>
+</body>
+</html>
